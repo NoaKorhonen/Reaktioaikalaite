@@ -1,0 +1,15 @@
+# KiCad backups and caches
+*-backups/
+*.kicad_prl
+*.lck
+fp-info-cache
+_autosave-*
+*.bak
+
+# Arduino / PlatformIO
+.pio/
+build/
+
+# OS
+.DS_Store
+Thumbs.db
