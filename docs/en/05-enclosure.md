@@ -4,6 +4,8 @@
 
 The enclosure is designed and 3D-printed by the author, together with a clip for wearing the device at the hip/lower back.
 
+The 3D model is made in **SolidWorks** (student licence). SolidWorks was chosen instead of Siemens NX for practice, to gain experience with both.
+
 ## Dimensions and layout
 
 - Internal dimensions about **85 × 50 × 16 mm**
@@ -21,5 +23,7 @@ The enclosure is designed and 3D-printed by the author, together with a clip for
 ## Water resistance
 
 The target is splash and sweat resistance, like a phone, so the device can be used on a sports field in light rain. Full waterproofing is not a goal.
+
+The charging opening (USB-C) is not sealed in this version. A separately bought plug can be added later.
 
 *TODO: enclosure CAD models, sealing, photos.*

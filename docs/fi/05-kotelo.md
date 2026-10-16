@@ -4,6 +4,8 @@
 
 Kotelo suunnitellaan ja 3D-tulostetaan itse. Kotelon mukana tulee kiinnike, jolla laite kiinnitetään lantiolle tai alaselkään.
 
+3D-malli tehdään **SolidWorksilla** (opiskelijalisenssi). SolidWorks valittiin Siemens NX:n sijaan harjoituksen vuoksi, jotta kokemusta kertyy molemmista ohjelmista.
+
 ## Mitat ja sijoittelu
 
 - Sisämitat noin **85 × 50 × 16 mm**
@@ -21,5 +23,7 @@ Kotelo suunnitellaan ja 3D-tulostetaan itse. Kotelon mukana tulee kiinnike, joll
 ## Vesitiiviys
 
 Tavoitteena on roiske- ja hikiveden kesto puhelimen tapaan, jotta laitteella voi harjoitella kentällä kevyessä sateessa. Täyttä vesitiiviyttä ei tavoitella.
+
+Latausaukkoa (USB-C) ei tiivistetä tässä versiossa. Aukkoon voidaan myöhemmin lisätä erikseen ostettava tulppa.
 
 *TODO: kotelon CAD-mallit, tiivistysratkaisut ja kuvat.*
