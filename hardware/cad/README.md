@@ -10,4 +10,4 @@ Kotelon ja kokoonpanon 3D-mallit / Enclosure and assembly 3D models.
 | `kotelo_*.step` | kotelon ensimmäinen luonnos / first enclosure draft |
 | `*.sldasm`, `*.sldprt` | SolidWorks-kokoonpano / SolidWorks assembly |
 
-*TODO: lisää tiedostot / add files.*
+

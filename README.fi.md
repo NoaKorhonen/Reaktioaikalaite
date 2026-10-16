@@ -75,4 +75,4 @@ Noa Korhonen, mekatroniikan opiskelija, Oulun yliopisto.
 
 Projektissa on käytetty apuna tekoälyavustajaa (Claude). Sen rooli on kerrottu avoimesti:
 - **Noa:** suunnitteluratkaisut ja niiden valinta, kytkentäkaavio, piirilevyn sijoittelu ja johdotus KiCadissa, mittaukset fyysisistä osista, paperitestit, jyrsintä, CAD-kokoonpano.
-- **Claude:** sähkösuunnittelun käsitteiden selittäminen, suunnitelmien tarkistaminen ja vaihtoehtojen ehdottaminen, ohjelmiston V1-luonnos, skriptillä generoidut 3D-mallit (TP4056-moduuli, summeri, kotelon ensimmäinen luonnos) sekä tämän dokumentaation jäsentely keskusteluhistorian pohjalta.
+- **Claude:** sähkösuunnittelun käsitteiden selittäminen, suunnitelmien tarkistaminen ja vaihtoehtojen ehdottaminen, ohjelmiston V1-luonnos, skriptillä generoidut 3D-mallit (TP4056-moduuli, summeri, kotelon ensimmäinen luonnos) sekä tämän dokumentaation kirjoittaminen keskusteluhistorian pohjalta, mukaan lukien kytkentäkaavion osien selitykset ja laskelmat.

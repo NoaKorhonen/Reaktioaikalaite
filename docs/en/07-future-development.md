@@ -32,4 +32,15 @@ Prototype compromises that would change in production:
 - a milled board without solder mask or plated through-holes.
 - a 3D-printed enclosure without certified sealing.
 
-*TODO: What else would change and why? For example modules vs. own circuitry, layer count and component type, enclosure manufacturing method, size and cost.*
+### What would change in production
+
+| Area | Prototype | Production version | Why |
+|---|---|---|---|
+| Electronics | ready-made modules (ESP dev board, GY-521, OLED module, TP4056 module) on pin headers | chips soldered directly to one board: ESP32-C3 chip or module, a small IMU chip, charger and protection ICs | modules carry a lot of overhead: their own PCBs, regulators, LEDs, USB connectors and headers. These add size, weight, power consumption and cost |
+| PCB | single-sided, milled, through-hole parts | 2–4 layer factory board, surface-mount parts, solder mask and plated vias | traces can cross, ground gets its own plane, and the board can be machine-assembled |
+| Size | board 47 × 60 mm, enclosure about 52 × 88 × 20 mm | a fraction of the board area, clearly thinner device | height now comes from pin headers and stacked modules |
+| Enclosure | 3D-printed, screwed, USB-C opening unsealed | injection-moulded, gasketed seams, sealed connector or wireless charging | consistent quality, real water resistance and a tested IP rating |
+| Programming | ESP's own USB, lid open | test points on the board, programmed during production before assembly | the user never opens the device |
+| Cost | modules and single parts at retail prices | components cheaper in volume, but one-off costs (PCB design, injection mould, certification) | unit cost only drops at large volumes |
+
+The prototype's solutions are not mistakes but were chosen for this stage. Thanks to the modules, the board could be designed, milled and assembled in-house, and every part can be replaced and tested separately.

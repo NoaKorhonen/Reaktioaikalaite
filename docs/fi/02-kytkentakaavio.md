@@ -90,22 +90,66 @@ Verkot nimettiin niiden tehtävän mukaan, ei moduulin padimerkintöjen mukaan:
 
 ## Miksi kukin osa on piirissä
 
-> ✍️ **Kirjoitetaan omin sanoin.** Jokaisesta osasta kuvataan ongelma, jonka se ratkaisee, ja miten se sen ratkaisee. Samat laskut toimivat myös kertauksena.
-
 ### D1 – Schottky-diodi
-*TODO: Miksi juuri Schottky? Kuinka suuri jännitehäviö on laitteen virralla (1N5817:n datalehti, kuva 3)?*
+
+**Ongelma:** ESP:n 5V-pinni on suoraan yhteydessä sen USB-liittimeen. Kun ESP on kytketty tietokoneeseen ohjelmointia varten, 5V-pinnissä on USB:n 5 V. Ilman diodia tämä jännite pääsisi VBAT-linjaa pitkin TP4056:n lähtöön ja akkuun ohi laturipiirin, jolloin akkua "ladattaisiin" hallitsemattomasti.
+
+**Ratkaisu:** diodi päästää virran vain yhteen suuntaan, anodilta katodille eli akulta ESP:lle. USB:n jännite ei pääse takaisin akun puolelle.
+
+**Miksi Schottky:** diodin yli häviää aina jännitettä. Tavallisella piidiodilla (esim. 1N4007) häviö on noin 0,7 V, Schottky-diodilla (1N5817) laitteen virroilla (kymmeniä milliampeereja) noin 0,3 V. Täydestä akusta (4,2 V) ESP:n 5V-pinniin jää noin 3,9 V. ESP:n regulaattori tekee siitä 3,3 V. Kun akun jännite laskee alle noin 3,6 V:n, +3V3-linja laskee hieman alle 3,3 V:n, mutta ESP32-C3 toimii vielä 3,0 V:lla. Piidiodilla raja tulisi vastaan selvästi aiemmin, ja osa akun kapasiteetista jäisi käyttämättä.
 
 ### R1 ja R2 – jännitteenjakaja
-*TODO: Miksi akun jännitettä ei voi mitata suoraan? Laske jakajan lähtöjännite täydellä (4,2 V) ja tyhjällä akulla sekä jakajan läpi kulkeva virta. Miksi vastukset ovat juuri 100 kΩ? Miksi BAT_ADC-johdin kannattaa pitää lyhyenä?*
+
+**Ongelma:** akun jännite (enintään 4,2 V) on suurempi kuin ESP32-C3:n ADC-tulo kestää ja pystyy mittaamaan (noin 0–2,5 V suurimmalla vaimennuksella). Suora kytkentä antaisi virheellisen lukeman ja voisi vaurioittaa tuloa.
+
+**Ratkaisu:** kaksi yhtä suurta vastusta sarjassa jakavat jännitteen puoleen: U_ADC = U_VBAT × R2 / (R1 + R2) = U_VBAT / 2. Ohjelma kertoo lukeman kahdella ja saa akun jännitteen.
+
+| Akun tila | VBAT | BAT_ADC |
+|---|---|---|
+| täysi | 4,2 V | 2,1 V |
+| nimellinen | 3,7 V | 1,85 V |
+| käytännössä tyhjä | 3,3 V | 1,65 V |
+
+**Miksi 100 kΩ:** jakaja on kytketty akkuun koko ajan, myös lepotilassa, ja kuluttaa virtaa I = 4,2 V / 200 kΩ = 21 µA. Pienemmillä vastuksilla (esim. 2 × 10 kΩ) virta olisi kymmenkertainen eli 210 µA, ja jakaja yksin tyhjentäisi 300 mAh:n akun noin puolessatoista kuukaudessa. 100 kΩ:n vastuksilla kulutus on niin pieni, että se ei käytännössä vaikuta akun kestoon. Kääntöpuolena jakajan välipiste on korkeaimpedanssinen, joten se poimii helposti häiriöitä. Siksi BAT_ADC-johdin pidettiin levyllä lyhyenä.
 
 ### R3 – ylösvetovastus
-*TODO: Mikä on napin tulon tila, kun nappia ei paineta, jos ylösvetoa ei ole?*
+
+**Ongelma:** kun nappia ei paineta, ESP:n BTN-tulo ei ilman vastusta olisi kytketty mihinkään. Tällainen "kelluva" tulo poimii ympäristön sähköisiä häiriöitä ja voi lukea satunnaisesti joko 1 tai 0. Laite voisi silloin käynnistyä, herätä lepotilasta tai aloittaa mittauksen itsestään.
+
+**Ratkaisu:** R3 kytkee tulon +3V3:een, joten tulo on lepotilassa varmasti 1 (ylhäällä). Kun nappia painetaan, nappi yhdistää tulon suoraan maahan, ja tulo on 0. Vastus rajoittaa painalluksen aikana kulkevan virran pieneksi: 3,3 V / 100 kΩ = 33 µA. Ulkoinen vastus pitää tulon määriteltynä myös syvässä lepotilassa, jolloin nappi voi herättää ESP:n luotettavasti.
 
 ### TP4056 ja R_PROG
-*TODO: Laske latausvirta datalehden kaavalla (I ≈ 1200 / R_PROG, mA / kΩ) alkuperäisellä 1,2 kΩ:n ja uudella 5,1 kΩ:n vastuksella. Miksi latausvirta valitaan akun kapasiteetin mukaan?*
 
-### Akun kesto
-*TODO: Arvio laitteen virrankulutuksesta aktiivitilassa ja lepotilassa sekä akun kestosta.*
+**Ongelma:** LiPo-akku pitää ladata hallitusti: ensin vakiovirralla ja lopuksi vakiojännitteellä (4,2 V), kunnes virta pienenee. Liian suuri latausvirta lämmittää akkua, lyhentää sen ikää ja voi pahimmillaan aiheuttaa turpoamisen.
+
+**Ratkaisu:** TP4056-piiri hoitaa latauksen, ja latausvirran määrää PROG-pinnin vastus R_PROG. Datalehden mukaan I ≈ 1200 / R_PROG (mA, kΩ):
+
+| R_PROG | Latausvirta | Suhteessa 300 mAh akkuun |
+|---|---|---|
+| 1,2 kΩ (moduulin oletus) | noin 1000 mA | noin 3,3 C – liian suuri |
+| 5,1 kΩ (vaihdettu) | noin 235 mA | noin 0,8 C – sopiva |
+
+Latausvirta ilmoitetaan usein suhteessa akun kapasiteettiin (C). Pienille LiPo-akuille suositellaan yleensä enintään 1 C:n latausta. Moduulin oletusvirta on mitoitettu isommille akuille, esimerkiksi 1000–2000 mAh:n kennoille, joten se piti pienentää. Lataus 235 mA:llä kestää tyhjästä täyteen noin 1,5–2 tuntia.
+
+Moduulin suojapiiri (DW01A ja 8205A) suojaa akkua ylipurkaukselta, ylilataukselta ja oikosululta. Sen toiminta edellyttää, että akun miinus kulkee transistorien kautta, minkä takia BAT− on oma verkkonsa.
+
+### Akun kesto (arvio)
+
+Arvio perustuu komponenttien datalehtien tyypillisiin arvoihin. Todellinen kulutus mitataan valmiista laitteesta.
+
+**Aktiivitila** (radio pois päältä):
+
+| Osa | Virta (tyypillinen) |
+|---|---|
+| ESP32-C3, prosessori käynnissä | noin 20–25 mA |
+| OLED, tekstiä näytöllä | noin 5–10 mA |
+| MPU6050, kiihtyvyys ja gyro | noin 4 mA |
+| summeri (vain hetkellisesti) | noin 10–30 mA |
+| **yhteensä** | **noin 30–40 mA** |
+
+Käytettävä kapasiteetti on noin 80 % nimellisestä eli noin 240 mAh. Aktiivikäytössä laite toimii siis noin 6–8 tuntia, mikä riittää usean harjoituskerran käyttöön yhdellä latauksella.
+
+**Lepotila:** ESP32-C3:n syvä lepotila kuluttaa vain muutamia mikroampeereja, mutta muut osat ovat edelleen virransyötössä. Kokonaiskulutus on arviolta noin 0,1 mA: jännitteenjakaja 21 µA, ESP-moduulin regulaattorin lepovirta (kymmeniä µA), MPU ja OLED lepotilassa sekä akun suojapiiri. Täysi akku kestää lepotilassa siten noin 2–3 kuukautta. Tämä edellyttää, että ohjelma asettaa MPU:n ja OLEDin lepotilaan ja että moduulien virtaledit on poistettu. Yksi palava virtaledi kuluttaisi yksin noin 1–5 mA ja tyhjentäisi akun muutamassa päivässä.
 
 ## Lähteet
 

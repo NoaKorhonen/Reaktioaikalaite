@@ -75,4 +75,4 @@ Noa Korhonen, mechatronics student, University of Oulu.
 
 An AI assistant (Claude) was used in this project. Its role is stated openly:
 - **Noa:** design decisions and choices, schematic, PCB placement and routing in KiCad, measurements of the physical parts, paper tests, milling, CAD assembly.
-- **Claude:** explaining electrical design concepts, reviewing plans and suggesting alternatives, the V1 firmware draft, script-generated 3D models (TP4056 module, buzzer, first enclosure draft), and structuring this documentation from the conversation history.
+- **Claude:** explaining electrical design concepts, reviewing plans and suggesting alternatives, the V1 firmware draft, script-generated 3D models (TP4056 module, buzzer, first enclosure draft), and writing this documentation from the conversation history, including the explanations and calculations for the schematic parts.

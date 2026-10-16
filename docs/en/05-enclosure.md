@@ -64,4 +64,8 @@ The target is splash and sweat resistance, like a phone, so the device can be us
 
 The charging opening (USB-C) is not sealed in this version. A separately bought plug can be added later. The opening gets about 0.75–1 mm of clearance, because many small tolerances affect its position: pad positions, the module's position when soldered, the board's position in the enclosure and 3D printing accuracy. The opening's position and size are made into variables so they are easy to correct after the first print.
 
-*TODO: own SolidWorks model, photos and fit results of the printed enclosure, belt clip.*
+## Next steps
+
+1. Own enclosure model in SolidWorks based on the draft, with the deviations fixed.
+2. First print and fit check: USB-C opening, screw towers, OLED window and button feel.
+3. Belt clip on the base of the enclosure.

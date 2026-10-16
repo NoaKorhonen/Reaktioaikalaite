@@ -10,4 +10,4 @@ Kuvat numeroidaan aikajärjestyksessä / Images are numbered chronologically.
 | `04_jalanjaljet` | jalanjälkien määritys (35–37) | footprint assignment (35–37) |
 | `05_piirilevy` | asettelu ja sen iteraatiot (38–57) | placement and its iterations (38–57) |
 
-*TODO: pura `Reaktioaikalaite_kehityskuvat.zip` tähän kansioon / extract `Reaktioaikalaite_kehityskuvat.zip` here.*
+Kuvat lisätään kansioihin yllä olevan rakenteen mukaan. / Images go into the folders listed above.

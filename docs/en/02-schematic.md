@@ -90,22 +90,66 @@ Nets were named by their function, not by the module's pad labels:
 
 ## Why each part is in the circuit
 
-> ✍️ **To be written in my own words.** For each part: what problem it solves and how. The same calculations double as revision.
-
 ### D1 – Schottky diode
-*TODO: Why a Schottky? How large is the voltage drop at the device's current (1N5817 datasheet, Fig. 3)?*
+
+**Problem:** the ESP's 5V pin is connected directly to its USB connector. When the ESP is plugged into a computer for programming, the 5V pin carries the USB 5 V. Without a diode, this voltage would flow along the VBAT line to the TP4056 output and into the battery, bypassing the charger and "charging" the battery in an uncontrolled way.
+
+**Solution:** a diode only conducts in one direction, from anode to cathode, i.e. from the battery to the ESP. The USB voltage can't get back to the battery side.
+
+**Why a Schottky:** a diode always drops some voltage. An ordinary silicon diode (e.g. 1N4007) drops about 0.7 V, a Schottky diode (1N5817) about 0.3 V at the device's currents (tens of milliamps). From a full battery (4.2 V), about 3.9 V reaches the ESP's 5V pin, and the ESP's regulator turns that into 3.3 V. When the battery drops below about 3.6 V, the +3V3 rail falls slightly below 3.3 V, but the ESP32-C3 still works at 3.0 V. With a silicon diode this limit would come much earlier, and part of the battery capacity would go unused.
 
 ### R1 and R2 – voltage divider
-*TODO: Why can't the battery voltage be measured directly? Calculate the divider output with a full (4.2 V) and an empty battery, and the current through the divider. Why exactly 100 kΩ? Why keep the BAT_ADC trace short?*
+
+**Problem:** the battery voltage (up to 4.2 V) is higher than the ESP32-C3's ADC input can take and measure (about 0–2.5 V at maximum attenuation). A direct connection would give a wrong reading and could damage the input.
+
+**Solution:** two equal resistors in series halve the voltage: U_ADC = U_VBAT × R2 / (R1 + R2) = U_VBAT / 2. The firmware multiplies the reading by two to get the battery voltage.
+
+| Battery state | VBAT | BAT_ADC |
+|---|---|---|
+| full | 4.2 V | 2.1 V |
+| nominal | 3.7 V | 1.85 V |
+| practically empty | 3.3 V | 1.65 V |
+
+**Why 100 kΩ:** the divider is connected to the battery all the time, including in sleep, and draws I = 4.2 V / 200 kΩ = 21 µA. With smaller resistors (e.g. 2 × 10 kΩ) the current would be ten times higher, 210 µA, and the divider alone would drain a 300 mAh battery in about a month and a half. With 100 kΩ the drain is so small that it has practically no effect on battery life. The downside is that the divider midpoint is high-impedance and picks up noise easily, which is why the BAT_ADC trace on the board was kept short.
 
 ### R3 – pull-up resistor
-*TODO: What is the state of the button input when the button is not pressed, if there is no pull-up?*
+
+**Problem:** when the button is not pressed, the ESP's BTN input would not be connected to anything without the resistor. Such a "floating" input picks up electrical noise from its surroundings and can randomly read 1 or 0. The device could then turn on, wake from sleep or start a measurement by itself.
+
+**Solution:** R3 ties the input to +3V3, so at rest the input is reliably 1 (high). When the button is pressed, it connects the input directly to ground and the input reads 0. The resistor limits the current during a press to 3.3 V / 100 kΩ = 33 µA. An external resistor keeps the input defined in deep sleep too, so the button can reliably wake the ESP.
 
 ### TP4056 and R_PROG
-*TODO: Calculate the charging current with the datasheet formula (I ≈ 1200 / R_PROG, mA / kΩ) for the original 1.2 kΩ and the new 5.1 kΩ resistor. Why is the charging current chosen according to battery capacity?*
 
-### Battery life
-*TODO: Estimate current consumption in active and sleep modes, and the resulting battery life.*
+**Problem:** a LiPo battery must be charged in a controlled way: first at constant current, then at constant voltage (4.2 V) until the current tapers off. Too high a charging current heats the battery, shortens its life and at worst can make it swell.
+
+**Solution:** the TP4056 chip handles charging, and the charging current is set by the resistor on the PROG pin, R_PROG. According to the datasheet, I ≈ 1200 / R_PROG (mA, kΩ):
+
+| R_PROG | Charging current | Relative to 300 mAh battery |
+|---|---|---|
+| 1.2 kΩ (module default) | about 1000 mA | about 3.3 C – too high |
+| 5.1 kΩ (replaced) | about 235 mA | about 0.8 C – suitable |
+
+Charging current is often expressed relative to battery capacity (C). For small LiPo batteries, at most 1 C is usually recommended. The module's default current is sized for larger batteries, e.g. 1000–2000 mAh cells, so it had to be reduced. Charging at 235 mA takes about 1.5–2 hours from empty to full.
+
+The module's protection circuit (DW01A and 8205A) protects the battery from over-discharge, overcharge and short circuits. It only works if the battery negative passes through the transistors, which is why BAT− is its own net.
+
+### Battery life (estimate)
+
+The estimate is based on typical datasheet values. The real consumption will be measured on the finished device.
+
+**Active mode** (radio off):
+
+| Part | Current (typical) |
+|---|---|
+| ESP32-C3, CPU running | about 20–25 mA |
+| OLED, text on screen | about 5–10 mA |
+| MPU6050, accelerometer and gyro | about 4 mA |
+| buzzer (only momentarily) | about 10–30 mA |
+| **total** | **about 30–40 mA** |
+
+The usable capacity is about 80 % of nominal, i.e. about 240 mAh. In active use the device therefore runs for about 6–8 hours, enough for several training sessions per charge.
+
+**Sleep mode:** the ESP32-C3 draws only a few microamps in deep sleep, but the other parts are still powered. Total consumption is estimated at about 0.1 mA: the voltage divider 21 µA, the ESP module's regulator quiescent current (tens of µA), the IMU and OLED in sleep, and the battery protection circuit. A full battery therefore lasts about 2–3 months in sleep. This requires the firmware to put the IMU and OLED to sleep and the modules' power LEDs to be removed. A single lit power LED would draw about 1–5 mA on its own and drain the battery in a few days.
 
 ## References
 

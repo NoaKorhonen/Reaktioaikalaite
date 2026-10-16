@@ -64,4 +64,8 @@ Tavoitteena on roiske- ja hikiveden kesto puhelimen tapaan, jotta laitteella voi
 
 Latausaukkoa (USB-C) ei tiivistetä tässä versiossa. Aukkoon voidaan myöhemmin lisätä erikseen ostettava tulppa. Aukkoon jätetään noin 0,75–1 mm:n välys, koska aukon paikkaan vaikuttavat monet pienet mittaepätarkkuudet: padien paikat, moduulin asento juotettaessa, levyn asento kotelossa ja 3D-tulostuksen tarkkuus. Aukon paikka ja koko tehdään muuttujiksi, jotta ne on helppo korjata ensimmäisen tulosteen jälkeen.
 
-*TODO: oma SolidWorks-malli, tulostetun kotelon kuvat ja sovitustulokset, vyökiinnike.*
+## Seuraavat vaiheet
+
+1. Oma kotelomalli SolidWorksissa luonnoksen pohjalta, poikkeamat korjattuina.
+2. Ensimmäinen tuloste ja sovitus: USB-C-aukko, ruuvitornit, OLED-ikkuna ja napin painettavuus.
+3. Vyökiinnike kotelon pohjaan.

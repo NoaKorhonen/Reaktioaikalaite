@@ -32,4 +32,15 @@ Prototyypin kompromisseja, jotka muuttuisivat tuotantoversiossa:
 - jyrsitty levy ilman juotosmaskia ja läpivientipinnoitusta.
 - 3D-tulostettu kotelo ilman sertifioitua tiivistystä.
 
-*TODO: Mitä muuttuisi ja miksi? Esimerkiksi moduulit vs. omat piirit, levyn kerrosmäärä ja komponenttityyppi, kotelon valmistustapa, koko ja kustannukset.*
+### Mitä tuotantoversiossa muuttuisi
+
+| Osa-alue | Prototyyppi | Tuotantoversio | Miksi |
+|---|---|---|---|
+| Elektroniikka | valmiit moduulit (ESP-kehityskortti, GY-521, OLED-moduuli, TP4056-moduuli) piikkirimoilla | piirit juotettuina suoraan omalle levylle: ESP32-C3-piiri tai -moduuli, pieni IMU-piiri, latauspiiri ja suojapiiri | moduuleissa on paljon turhaa: omat piirilevyt, regulaattorit, ledit, USB-liittimet ja piikkirimat. Ne kasvattavat kokoa, painoa, virrankulutusta ja hintaa |
+| Piirilevy | yksipuolinen, jyrsitty, läpiladottavat osat | 2–4-kerroksinen tehdaslevy, pintaliitososat, juotosmaski ja pinnoitetut läpiviennit | johtimet voivat risteytä, maataso saadaan omaksi kerroksekseen, ja levy voidaan koota koneellisesti |
+| Koko | levy 47 × 60 mm, kotelo noin 52 × 88 × 20 mm | levy murto-osan nykyisestä, laite selvästi ohuempi | korkeutta lisäävät nyt piikkirimat ja moduulien päällekkäisyys |
+| Kotelo | 3D-tulostettu, ruuvikiinnitys, USB-C-aukko tiivistämättä | ruiskuvalettu, tiiviste saumoissa, tiivis liitin tai johdoton lataus | tasainen laatu, todellinen vedenkestävyys ja testattu IP-luokka |
+| Ohjelmointi | ESP:n oma USB, kansi auki | testipisteet levyllä, ohjelmointi tuotannossa ennen kokoonpanoa | käyttäjä ei avaa laitetta |
+| Kustannukset | moduulit ja yksittäiset osat vähittäishintaan | komponentit suurissa erissä halvemmalla, mutta kertaluonteiset kulut (piirilevyn suunnittelu, ruiskuvalumuotti, sertifioinnit) | kappalehinta laskee vasta suurilla määrillä |
+
+Prototyypin ratkaisut eivät ole virheitä, vaan ne on valittu tätä vaihetta varten. Moduulien ansiosta levyn sai suunniteltua, jyrsittyä ja koottua itse, ja jokaisen osan pystyy vaihtamaan ja testaamaan erikseen.
