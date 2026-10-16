@@ -2,6 +2,7 @@
 
 Kytkentäkaavio ja piirilevy / Schematic and PCB.
 
-*TODO: lisää KiCad-projekti tähän (`.kicad_pro`, `.kicad_sch`, `.kicad_pcb`) sekä jyrsintätiedostot (Gerber / porauskuvat) versioittain, esim. `rev-A/`, `rev-B/`.*
+- Projektikohtainen jalanjälkikirjasto `reaktioaika` (sisältää `TP4056_MNK401`) pitää lisätä repoon projektin mukana. / The project footprint library `reaktioaika` (contains `TP4056_MNK401`) must be committed with the project.
+- Jyrsintätiedostot versioittain / milling outputs per revision: `rev-A/`, `rev-B/` (Gerber B.Cu + Edge.Cuts, Excellon drill, mm).
 
-*TODO: add the KiCad project here (`.kicad_pro`, `.kicad_sch`, `.kicad_pcb`) and the milling outputs (Gerber / drill files) per revision, e.g. `rev-A/`, `rev-B/`.*
+*TODO: lisää `.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, kirjasto ja Gerberit / add project files, library and Gerbers.*

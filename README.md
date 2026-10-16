@@ -4,16 +4,24 @@
 
 A waist-mounted device that measures a sprinter's reaction time from the start signal to the first movement. It gives a buzzer start signal after a random delay, detects the start of movement with an accelerometer, and shows the reaction time on a small OLED display.
 
-The device is built for personal training. It is not a certified competition timing system.
+The device is built for personal training. It is not a certified competition timing system. The results track progress, not official reaction time: movement measured at the hip starts later than the force a sensor in the starting blocks would detect.
 
-> **Status (October 2026):** PCB revision A has been milled and all components fit. Revision B is being designed (e.g. mounting holes for the IMU module). Firmware and enclosure are in progress.
+> **Status (16 October 2026):**
+> - PCB **revision A** has been milled and used for a fit test: all components fit. No modules will be soldered to rev A.
+> - **Revision B** is designed and passes DRC (M3 mounting holes for the IMU, support pads for the TP4056, pad positions corrected after a paper test). Milling is planned for the next lab visit.
+> - The firmware **V1 logic** works in the Wokwi simulator. Pins will be updated to match the PCB.
+> - The **enclosure** 3D assembly is in progress in SolidWorks.
 
 ## How it works
 
 1. A long press (~2 s) turns the device on or off.
-2. A short press starts a measurement. After a random delay (1.0–2.5 s) the buzzer gives the start signal.
-3. The MPU6050 detects the start of movement from the change in acceleration.
-4. The reaction time (start signal → movement) is shown on the OLED. The display also shows the power state and battery level.
+2. A short press starts a measurement, and the device acknowledges it with a short beep.
+3. **8-second** preparation time, during which the runner gets into the starting position.
+4. **"Set" sound.**
+5. Random delay of **2.5–4 s**, so the start cannot be anticipated.
+6. **Start signal.** Timing starts at the same moment.
+7. The MPU6050 detects the start of movement when the total acceleration deviates from its rest level by more than a threshold (initially 3.0 m/s², to be calibrated on the real device).
+8. The reaction time is shown in milliseconds on the OLED.
 
 A buzzer was chosen instead of a vibration motor so the same device can also act as a starter for group starts in training.
 
@@ -24,43 +32,47 @@ A buzzer was chosen instead of a vibration motor so the same device can also act
 | ESP32-C3 Super Mini | microcontroller |
 | GY-521 (MPU6050) | accelerometer/gyroscope, I2C |
 | 0.96" OLED (SSD1306) | display, I2C |
-| TP4056 (with protection) | USB-C battery charging and battery protection |
+| TP4056 MNK-401 (USB-C, protection) | battery charging and protection |
 | LiPo LP752030, 300 mAh | battery |
-| active piezo buzzer | start signal |
-| push button | on/off, start measurement, wake from sleep |
+| active piezo buzzer Bestar BPT-14X | start signal |
+| 6 × 6 mm push button | on/off, start measurement, wake from sleep |
 | 1N5817 Schottky diode | keeps USB 5 V out of the battery |
 | 2 × 100 kΩ voltage divider | battery voltage measurement |
 
-Everything sits on a self-designed **single-sided PCB (47 × 60 mm)** milled on the university's PCB mill.
+Everything sits on a self-designed **single-sided PCB (47 × 60 mm)** milled on the university's PCB mill. Grounding is done with a copper pour, and the board has no jumper wires.
 
 ## Documentation
 
 | Section | Contents |
 |---|---|
-| [1. Design background and history](docs/en/01-design-and-history.md) | requirements, rejected options, key decisions |
-| [2. Schematic](docs/en/02-schematic.md) | parts, pins, power path |
-| [3. PCB](docs/en/03-pcb.md) | design rules, footprints, placement, routing, revisions |
-| [4. Components](docs/en/04-components.md) | bill of materials and measurement checklist |
-| [5. Enclosure](docs/en/05-enclosure.md) | dimensions and mechanical solutions |
+| [1. Design background and history](docs/en/01-design-and-history.md) | timeline, requirements, rejected options, key decisions |
+| [2. Schematic](docs/en/02-schematic.md) | parts, pins, power path and battery protection |
+| [3. PCB](docs/en/03-pcb.md) | design rules, custom TP4056 footprint, routing, copper pour, revisions A and B |
+| [4. Components](docs/en/04-components.md) | bill of materials, purchases and checks |
+| [5. Enclosure](docs/en/05-enclosure.md) | CAD assembly, mounting, dimensions |
 | [6. Lessons learned](docs/en/06-lessons-learned.md) | observations and mistakes during design |
 | [7. Future development](docs/en/07-future-development.md) | multi-device version, prototype vs. production |
+| [Firmware](firmware/README.md) | operation, state machine, pins |
 
 ## Repository layout
 
 ```
 docs/en, docs/fi   documentation in English and Finnish
-hardware/kicad     KiCad project (schematic and PCB)
+hardware/kicad     KiCad project (schematic, PCB, custom footprint library)
 hardware/bom       bills of materials
+hardware/cad       enclosure and assembly 3D models
 firmware/          ESP32-C3 firmware (Arduino)
 images/            development photos and screenshots
 ```
 
 ## Tools
 
-KiCad (schematic and PCB), Wokwi (simulation before ordering parts), Arduino framework (firmware), university PCB mill, 3D printing (enclosure).
+KiCad (schematic and PCB), Wokwi (simulation before buying parts), Arduino framework (firmware), university PCB mill, SolidWorks (enclosure and assembly), 3D printing.
 
 ## Author
 
 Noa Korhonen, mechatronics student, University of Oulu.
 
-An AI assistant (Claude) was used to explain electrical design concepts and to help structure this documentation. The design decisions, PCB design and fabrication are the author's own.
+An AI assistant (Claude) was used in this project. Its role is stated openly:
+- **Noa:** design decisions and choices, schematic, PCB placement and routing in KiCad, measurements of the physical parts, paper tests, milling, CAD assembly.
+- **Claude:** explaining electrical design concepts, reviewing plans and suggesting alternatives, the V1 firmware draft, script-generated 3D models (TP4056 module, buzzer, first enclosure draft), and structuring this documentation from the conversation history.
