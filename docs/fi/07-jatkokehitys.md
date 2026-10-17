@@ -19,7 +19,7 @@ Alun perin harkitussa PCBWay-piirilevyssä oli kolme nappia. Ajatus oli käyttä
 - ohjelman pinnit piirilevyn mukaisiksi ja akun jännitteen näyttö (BAT_ADC)
 - liikekynnyksen kalibrointi oikealla laitteella lantiolla
 - USB-C-aukon tulppa
-- kotelon vyökiinnike
+- kotelon ensimmäinen tuloste ja toleranssien korjaus (vyöklipsi on mallinnettu)
 - 100 nF:n kondensaattori BAT_ADC:n ja GND:n välille tasaamaan lukemaa (valinnainen)
 
 ## Prototyyppi vs. tuotantoversio

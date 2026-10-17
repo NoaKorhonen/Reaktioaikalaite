@@ -9,5 +9,6 @@ Kuvat numeroidaan aikajärjestyksessä / Images are numbered chronologically.
 | `03_komponentit_ja_tilaus` | komponenttivalinnat ja tuotetiedot (20–34) | component choices and product data (20–34) |
 | `04_jalanjaljet` | jalanjälkien määritys (35–37) | footprint assignment (35–37) |
 | `05_piirilevy` | asettelu ja sen iteraatiot (38–57) | placement and its iterations (38–57) |
+| `06_kotelo` | kotelon ja kokoonpanon 3D-mallit (58–60) | enclosure and assembly 3D models (58–60) |
 
 Kuvat lisätään kansioihin yllä olevan rakenteen mukaan. / Images go into the folders listed above.

@@ -2,17 +2,23 @@
 
 [← Takaisin](../../README.fi.md)
 
-Kotelo suunnitellaan ja 3D-tulostetaan itse. Kotelon mukana tulee kiinnike, jolla laite kiinnitetään lantiolle tai alaselkään.
+Kotelo 3D-tulostetaan itse. Sen pohjaan on saranoitu jousitoiminen vyöklipsi, jolla laite kiinnitetään vyötärölle.
 
-3D-malli tehdään **SolidWorksilla** (opiskelijalisenssi). SolidWorks valittiin Siemens NX:n sijaan harjoituksen vuoksi, jotta kokemusta kertyy molemmista ohjelmista.
+3D-kokoonpano tehdään **SolidWorksilla** (opiskelijalisenssi). SolidWorks valittiin Siemens NX:n sijaan harjoituksen vuoksi, jotta kokemusta kertyy molemmista ohjelmista.
 
-> **Tila 16.10.2026:** piirilevyn kokoonpano on SolidWorksissa. Kotelosta on ensimmäinen luonnos, jota ei ole vielä tarkistettu eikä tulostettu.
+> **Tila 17.10.2026:** kotelon, kannen, vyöklipsin ja kiinnitysten 3D-malli on valmis ja koottu SolidWorksissa piirilevyn kanssa. Mallia ei ole vielä tulostettu.
+
+![Kotelo edestä: OLED-ikkuna, napin kraateri, summerin ääniaukot ja kannen ruuvit](../../images/06_kotelo/58_kotelo_kansi_edesta.png)
+
+**3D-malli selaimessa:** [`reaktioaikalaite_kokoonpano.stl`](../../hardware/cad/reaktioaikalaite_kokoonpano.stl). GitHub näyttää STL-tiedoston pyöriteltävänä mallina. CAD-ohjelmaan tarkoitettu versio, jossa jokainen osa on nimetty komponentti, on [`reaktioaikalaite_kokoonpano.step`](../../hardware/cad/reaktioaikalaite_kokoonpano.step).
 
 ## Kokoonpano
 
 1. **Piirilevyn 3D-malli KiCadista:** *Tiedosto → Vie → STEP*, origona ruudukon origo (levyn vasen yläkulma). Näin koordinaatit vastaavat KiCadia. Malliin tulevat levy, reiät, piikkirimat, vastukset, diodi, nappi ja summeri, mutta ei moduulien runkoja.
 2. **Moduulit** (ESP, MPU, OLED, TP4056) lisättiin valmiina 3D-malleina piikkirimojen päälle, jotta korkeudet ovat realistiset.
 3. **Akkuliittimen J6 piikkirimamalli poistettiin,** koska akun johdot juotetaan suoraan levyyn.
+
+![Piirilevy moduuleineen SolidWorksissa](../../images/06_kotelo/60_piirilevy_moduulit_3d.png)
 
 ### Mallien tarkistaminen
 Netistä ladatut 3D-mallit eivät aina vastanneet oikeita osia, joten jokainen malli tarkistettiin mittaamalla (Measure):
@@ -27,45 +33,58 @@ TP4056:n ja summerin uudet STEP-mallit generoitiin skriptillä. TP4056-mallin re
 
 SolidWorksissa STEP-tiedostot kannattaa avata *3D Interconnect* pois päältä (*Tools → Options → System Options → Import*). Muuten tuotuja osia ei voi muokata.
 
-## Kiinnitysperiaate
+## Kotelon rakenne
 
-- **Ruuvi tulee ylhäältä** levyn ja tarvittaessa moduulin läpi.
-- **Levyn alla on kotelon muovinen torni**, jonka pohjassa olevassa kuusiokolossa on mutteri. Levyn alapintaa koskettaa vain muovi.
-- Levyn alapinta on paljas kupari (jyrsitty levy, ei juotosmaskia). Metallimutteri levyn alapintaa vasten voisi oikosulkea viereisen johtimen ja maatäytön, joten mutteria ei sijoiteta levyä vasten.
-- Tornin yläpään halkaisija pidetään noin 5 mm:ssä, jotta se ei osu juotoksiin.
-- **Välikkeet** (noin 2,5 mm, sama korkeus kuin piikkiriman muoviosa) moduulien ja levyn välissä pitävät moduulit suorassa ja ottavat vastaan puristuksen.
+Kotelon osat generoitiin skriptillä tekoälyavustajan kanssa piirilevyn STEP-tiedoston reikien ja komponenttien korkeuksien perusteella. Vaatimukset ja ratkaisut (kiinnitystapa, napin toiminta, klipsin malli ja käyttöasento) käytiin läpi ja korjattiin iteratiivisesti SolidWorks-kokoonpanossa tehtyjen tarkistusten pohjalta.
 
-### MPU:n tuenta
-MPU on kiinni levyssä yhdellä piikkirivillä, joten ilman tukea se on uloke, joka värähtelee nopeassa liikkeessä. Kiihtyvyysanturi mittaisi silloin myös oman värähtelynsä, mikä haittaa liikkeen alkuhetken tunnistamista. Versiossa B MPU kiinnitetään vapaasta päästään M3-nailonruuveilla ja välikkeillä.
+| | |
+|---|---|
+| Ulkomitat | **52 × 88 × 18,6 mm**, vyöklipsin kanssa 25,7 mm |
+| Osat | pohja, kansi, vyöklipsi, napin painin |
+| Akku | levyn vieressä, kehdon kulmat + kaksipuolinen vaahtomuoviteippi |
+| Käyttöasento | pohja kehoa vasten, pitkä sivu vaakatasossa |
+
+### Kiinnitykset
+Kaikki kiinnikkeet ovat **nailonia (M2)**, koska levyn alapinta on paljasta kuparia (jyrsitty levy, ei juotosmaskia) eikä metalli saa koskea siihen.
+
+| Liitos | Toteutus |
+|---|---|
+| Piirilevy → pohja | 2 nailonvälikepylvästä (M-F 10 mm): urospää levyn ja tornin läpi pohjan mutteriin. Lisäksi OLEDin kulmaruuvi tornin mutteriin ja kohdistustappi summerin vieressä. |
+| Kansi → pohja | 4 × M2×6: kaksi välikepylväiden yläpäihin, kaksi takakulmien pilareiden sivu-uriin työnnettyihin muttereihin |
+| OLED, MPU → piirilevy | M2×8 + välike 2,6 mm + mutteri levyn alla |
+
+Mutterit on sijoitettu niin, että ruuvi vetää mutteria aina muovia vasten, ei kiinnitettävää osaa vasten. Pohjan pyöreisiin mutterikoloihin mutteri painetaan kuumalla kolvilla, jolloin sen kulmat painuvat muoviin eikä se pyöri.
+
+### Nappi
+Kanteen on muotoiltu pehmeäreunainen kraateri, jonka pohjalla on irrallinen painin. Painin lepää piirilevyn oman napin päällä, ja kannen alla oleva ohjausputki pitää sen suorassa ja estää sitä karkaamasta. Napin oma jousi palauttaa painimen. Ratkaisussa ei ole taipuvia muoviosia, jotka väsyisivät, eikä se vaadi muutoksia piirilevyyn. Kraateri estää myös vahingossa painamisen, kun laite on vyöllä.
+
+Ensimmäisessä luonnoksessa nappi toimi kanteen leikatulla joustokielellä. Taivutusvenymäksi laskettiin noin 2 %, mikä on liikaa toistuvalle taivutukselle PLA:lla ja PETG:llä, joten ratkaisu vaihdettiin.
+
+### Vyöklipsi
+
+![Kotelo takaa: saranoitu vyöklipsi ja painolevy](../../images/06_kotelo/59_kotelo_takaa_vyoklipsi.png)
+
+- Sarana kotelon pohjassa, akselina pätkä 1,75 mm:n tulostuslankaa. Akselin päät lämmitetään nupeiksi, jolloin akseli lukittuu.
+- Painolevyn ja pohjan välissä on puristusjousi (Ø 5 mm). Kun painolevyä ja koteloa puristaa yhteen, varren alapää aukeaa noin 8 mm. Kun irrottaa otteen, jousi puristaa varren vyötärönauhaa vasten.
+- Varsi on 66 mm leveä ja muodoltaan superellipsi, jossa ei ole teräviä kulmia.
 
 ### Muut ratkaisut
-- Kotelossa on tukitappi napin alla, jotta painallus ei taivuta levyä.
-- TP4056:n USB-C-liitin on kotelon päätyseinässä, joten latauksessa koteloa ei tarvitse avata.
+- TP4056:n USB-C-liitin on kotelon päätyseinässä, joten latauksessa koteloa ei tarvitse avata. Läpimenevä aukko on liittimen kokoinen (9,7 × 4,0 mm). Ulkopinnassa on matala syvennys kaapelin kumiosalle, koska liittimen etupinta on 2,4 mm seinän ulkopinnan sisäpuolella.
 - ESP:n oma USB jää kotelon sisään. Ohjelmointi tehdään ennen kokoamista tai kansi auki.
+- Kotelon korkeuden määräävät pystyvastukset (9,6 mm). Kannen alle jää 0,4 mm, joten vastusten jalkalenkit tarkistetaan juotoksen jälkeen. Levyn alapuolen piikit ja summerin jalat lyhennetään noin 2 mm:iin.
 
-## Ensimmäinen kotelo-luonnos
-
-Ensimmäinen luonnos generoitiin skriptillä piirilevyn STEP-tiedoston reikien ja komponenttien korkeuksien perusteella. Se on lähtökohta omalle SolidWorks-mallille, ei valmis kotelo.
-
-- Ulkomitat **52 × 88 × 20 mm**, akku levyn vieressä.
-- Pohja: tornit levyn alla, kaksi kulmapilaria, akun kehto, USB-C-aukko.
-- Kansi: OLED-ikkuna, summerin ääniaukot ja joustokielinen nappi, jonka tappi painaa levyn nappia.
-- Kansi kiinnitetään 5 × M2-ruuvilla. Kolme niistä kulkee levyn läpi ja puristaa kannen, levyn ja pohjan yhteen.
-
-Luonnoksessa on poikkeamia, jotka pitää ratkaista omassa mallissa:
-- Summerin viereisessä reiässä on kohdistustappi ruuvin sijaan, koska reikä on vain 0,75 mm:n päässä summerista.
-- MPU:lla on luonnoksessa vain yksi M2-ruuvi, mutta piirilevyn versiossa B on kaksi M3-reikää.
-- Kotelon korkeuden määräävät pystyvastukset ja TP4056:n piikit (noin 9,5 mm). Jos jalat lyhennetään, kantta voi madaltaa.
-- Alkuperäinen paksuustavoite oli noin 15 mm.
+### Avoimet asiat
+- MPU:n kiinnitysreikä on versiossa B M3-kokoinen, mutta kotelomallissa siinä on M2-ruuvi. Toisen MPU-reiän vieressä on mallissa komponentti, joten siihen ei ole sijoitettu ruuvia.
+- Toleranssit (mutterikolot, pilarin ura, painimen ohjausputki) tarkistetaan ensimmäisestä tulosteesta.
 
 ## Vesitiiviys
 
 Tavoitteena on roiske- ja hikiveden kesto puhelimen tapaan, jotta laitteella voi harjoitella kentällä kevyessä sateessa. Täyttä vesitiiviyttä ei tavoitella, eikä laitetta ole testattu minkään IP-luokan mukaan.
 
-Latausaukkoa (USB-C) ei tiivistetä tässä versiossa. Aukkoon voidaan myöhemmin lisätä erikseen ostettava tulppa. Aukkoon jätetään noin 0,75–1 mm:n välys, koska aukon paikkaan vaikuttavat monet pienet mittaepätarkkuudet: padien paikat, moduulin asento juotettaessa, levyn asento kotelossa ja 3D-tulostuksen tarkkuus. Aukon paikka ja koko tehdään muuttujiksi, jotta ne on helppo korjata ensimmäisen tulosteen jälkeen.
+Latausaukkoa (USB-C) ja painimen rakoa ei tiivistetä tässä versiossa. Aukkoon voidaan myöhemmin lisätä erikseen ostettava tulppa ja napin päälle TPU-kalvo.
 
 ## Seuraavat vaiheet
 
-1. Oma kotelomalli SolidWorksissa luonnoksen pohjalta, poikkeamat korjattuina.
-2. Ensimmäinen tuloste ja sovitus: USB-C-aukko, ruuvitornit, OLED-ikkuna ja napin painettavuus.
-3. Vyökiinnike kotelon pohjaan.
+1. Ensimmäinen tuloste (PETG) ja sovitus: USB-C-aukko, mutterikolot, OLED-ikkuna, painimen liike ja klipsin jousi.
+2. Toleranssien korjaus tulosteen perusteella.
+3. Kokoaminen ja testaus juoksuharjoituksessa.
