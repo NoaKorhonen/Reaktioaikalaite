@@ -8,7 +8,16 @@ Observations and mistakes from the design process. Photos of each stage are in [
 
 - **The battery protection was almost bypassed.** In the original schematic both B− and OUT− of the TP4056 were on the GND net. The device would have worked, but the board's copper would have bypassed the protection transistors. Lesson: module pads that look alike (two negatives) are not necessarily the same net. The fix was a separate BAT− net. The same issue came up later with the USB-end IN− pad.
 - **Wrong symbol:** an 8-pin symbol was first picked for the OLED, which only has 4 pins.
+
+  | | |
+  |---|---|
+  | ![Before: OLED with an 8-pin symbol](../../images/02_kytkentakaavio/11_mpu_oled_virhe_oled_8_pinnia.png) | ![After: corrected to 4 pins](../../images/02_kytkentakaavio/12_mpu_oled_korjattu.png) |
+  | *Before: OLED with an 8-pin symbol* | *After: corrected to 4 pins* |
+
 - **ERC errors on power pins:** KiCad doesn't know that a module's power pin is driven by an external source. PWR_FLAG markers cleared the errors.
+
+  ![ERC errors before PWR_FLAG markers](../../images/02_kytkentakaavio/17_erc_virheet_pwr_flag.png)
+
 - **Net names** should describe function (VBAT, BAT−), not module pad labels (OUT+, B−). The same net passes through several parts, and its name should tell what it means.
 
 ## Pin swapping
@@ -18,7 +27,7 @@ Pins were chosen freely while drawing the schematic, but on the PCB they caused 
 ## Footprints and dimensions
 
 - **The TP4056 module doesn't follow the 2.54 mm pitch.** The other modules (ESP, IMU and OLED) fit directly because they use standard pin headers, but the TP4056's pads sit in different places on different manufacturers' modules. This module needed a custom footprint, made from a photo and a ruler.
-- **Information from the assistant can be wrong too.** Claude's first TP4056 pad order was mirrored. It was caught by comparing the footprint to a photo of the module before anything was milled. With the wrong order the battery would have been connected backwards.
+- **Check information from any source.** The first estimated TP4056 pad order was mirrored. It was caught by comparing the footprint to a photo of the module before anything was milled. With the wrong order the battery would have been connected backwards.
 - **The paper test found an error CAD didn't.** The USB-end pads were 0.4 mm too far apart. The CAD assembly compared the board to a downloaded model, but only the paper test compared it to the real module.
 - **Downloaded 3D models can be inaccurate.** The ESP model's row spacing was 18 mm instead of the real 15.24 mm, and KiCad's buzzer model was a different size from the purchased buzzer. Measure models before trusting them.
 - Module footprints only show the pin headers, so the real module size has to be drawn as user lines.
@@ -27,6 +36,12 @@ Pins were chosen freely while drawing the schematic, but on the PCB they caused 
 
 - **Label net prefix:** KiCad adds a "/" prefix to label-named nets. Without it a net class rule doesn't match the right net.
 - **Grid origin:** exact placement with *Position Relative To* (Shift+P) only works if the origin is in the right place.
+
+  | | |
+  |---|---|
+  | ![Wrong origin at the corner of J1](../../images/05_piirilevy/53_vaara_origo_J1_sivun_kulmassa.png) | ![Correct origin at the top-left corner of the board](../../images/05_piirilevy/52_ruudukon_origo.png) |
+  | *Wrong origin at the corner of J1* | *Correct origin at the top-left corner of the board* |
+
 - **Routing order:** the first long BAT+ trace went around the OLED and formed a "wall" that blocked other routes. Look at the ratsnest first and consider moving or rotating parts.
 - **Islands in the copper pour:** when a trace closes a channel, some GND pads are cut off from the rest of the ground. Islands often came from loops where a net returned to the same ESP connector. They were fixed by moving traces and parts. Some of the fixes, such as moving J6 right and rotating the buzzer, were my own ideas.
 - **A component's internal connection as a bridge:** the button's same-numbered legs are internally connected, so the button works as a bridge without a jumper. The solution has to be justified and checked with a multimeter.

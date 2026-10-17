@@ -4,6 +4,11 @@
 
 Kytkentäkaavio on piirretty KiCadilla (`hardware/kicad/`). ERC (sähköisten sääntöjen tarkistus) menee läpi ilman virheitä.
 
+![Ensimmäinen valmis kytkentäkaavio](../../images/02_kytkentakaavio/16_kaavio_valmis.png)
+
+*Ensimmäinen valmis kytkentäkaavio. Tässä versiossa J5:n pinnit 2 ja 4 (B− ja OUT−) ovat vielä samassa GND-verkossa, ja pinnit ovat alkuperäisessä järjestyksessä. Molemmat korjattiin myöhemmin.*
+
+
 ## Osat
 
 | Viite | Osa | Tehtävä |
@@ -19,6 +24,11 @@ Kytkentäkaavio on piirretty KiCadilla (`hardware/kicad/`). ERC (sähköisten s�
 | R1, R2 100 kΩ | jännitteenjakaja | akun jännitteen mittaus |
 
 ## ESP32-C3:n pinnit
+
+![ESP32-C3 Super Minin pinnit](../../images/02_kytkentakaavio/06_esp32c3_supermini_pinout.png)
+
+*ESP32-C3 Super Minin pinnit.*
+
 
 Pinnit valittiin piirilevyn johdotuksen ehdoilla (*pin swapping*). Kaikki signaalit ovat ESP:n vasemmalla rivillä (J1), samassa järjestyksessä kuin osat sijaitsevat levyllä, jotta yksipuolisen levyn johtimet eivät risteä.
 

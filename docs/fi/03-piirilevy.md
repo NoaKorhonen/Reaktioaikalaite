@@ -22,6 +22,11 @@ Säännöt perustuvat jyrsimen ominaisuuksiin ja professorin antamaan rajaan (jo
 
 Huom: KiCad antaa nimiöillä nimetyille verkoille etuliitteen "/" (esim. `/BAT+`). Tämä on otettava huomioon verkkoluokkia määritettäessä.
 
+![Verkkoluokat](../../images/05_piirilevy/41_verkkoluokka_BAT_korjattu.png)
+
+*Verkkoluokan Virta säännöt osuvat oikeisiin verkkoihin vasta, kun nimissä on etuliite.*
+
+
 ## Jalanjäljet
 
 | Osa | Jalanjälki |
@@ -62,6 +67,14 @@ Koordinaatit mitataan ruudukon origosta, joka on levyn vasen yläkulma. Sijoitte
 7. Versiossa B MPU:ta nostettiin 0,3 mm ja sen kiinnitysreiät lisättiin kohtiin (4,0; 40,67) ja (19,0; 40,67).
 
 Ajantasaiset koordinaatit ovat KiCad-tiedostossa.
+
+| | |
+|---|---|
+| ![Osat tuotu levylle](../../images/05_piirilevy/45_sijoittelu_v1_paallekkaisyydet.png) | ![Moduulien todelliset koot apuviivoina](../../images/05_piirilevy/44_moduulien_todelliset_koot.png) |
+| *Osat tuotu levylle* | *Moduulien todelliset koot apuviivoina* |
+| ![Summeri siirretty levylle](../../images/05_piirilevy/49_sijoittelu_v4_summeri_levylla.png) | ![Sijoittelu ennen johdotusta](../../images/05_piirilevy/50_sijoittelu_v5_J6_ylhaalla.png) |
+| *Summeri siirretty levylle* | *Sijoittelu ennen johdotusta* |
+
 
 ## Johdotus
 

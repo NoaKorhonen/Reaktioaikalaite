@@ -73,6 +73,4 @@ KiCad (kytkentäkaavio ja piirilevy), Wokwi (simulointi ennen osien hankkimista)
 
 Noa Korhonen, mekatroniikan opiskelija, Oulun yliopisto.
 
-Projektissa on käytetty apuna tekoälyavustajaa (Claude). Sen rooli on kerrottu avoimesti:
-- **Noa:** suunnitteluratkaisut ja niiden valinta, kytkentäkaavio, piirilevyn sijoittelu ja johdotus KiCadissa, mittaukset fyysisistä osista, paperitestit, jyrsintä, CAD-kokoonpano.
-- **Claude:** sähkösuunnittelun käsitteiden selittäminen, suunnitelmien tarkistaminen ja vaihtoehtojen ehdottaminen, ohjelmiston V1-luonnos, skriptillä generoidut 3D-mallit (TP4056-moduuli, summeri, kotelon ensimmäinen luonnos) sekä tämän dokumentaation kirjoittaminen keskusteluhistorian pohjalta, mukaan lukien kytkentäkaavion osien selitykset ja laskelmat.
+Projektissa on käytetty tekoälyavustajaa tiedonhakuun, sähkösuunnittelun käsitteiden opetteluun ja suunnitelmien tarkistamiseen sekä työvaiheiden nopeuttamiseen, kuten ohjelmakoodin, apuna käytettyjen 3D-mallien ja dokumentaation luonnosteluun. Projektin ideointi, suunnitteluratkaisut, piirilevyn suunnittelu ja valmistus sekä CAD-työ ovat tekijän omia.

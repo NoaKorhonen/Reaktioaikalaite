@@ -4,6 +4,11 @@
 
 The schematic was drawn in KiCad (`hardware/kicad/`). ERC (electrical rules check) passes with no errors.
 
+![First complete schematic](../../images/02_kytkentakaavio/16_kaavio_valmis.png)
+
+*First complete schematic. In this version J5 pins 2 and 4 (B− and OUT−) are still on the same GND net and the pins are in their original order. Both were fixed later.*
+
+
 ## Parts
 
 | Ref | Part | Function |
@@ -19,6 +24,11 @@ The schematic was drawn in KiCad (`hardware/kicad/`). ERC (electrical rules chec
 | R1, R2 100 kΩ | voltage divider | battery voltage measurement |
 
 ## ESP32-C3 pins
+
+![ESP32-C3 Super Mini pinout](../../images/02_kytkentakaavio/06_esp32c3_supermini_pinout.png)
+
+*ESP32-C3 Super Mini pinout.*
+
 
 The pins were chosen to suit the PCB routing (*pin swapping*). All signals are on the ESP's left row (J1), in the same order as the parts sit on the board, so the traces on the single-sided board don't cross.
 

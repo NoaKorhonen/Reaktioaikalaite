@@ -4,6 +4,12 @@
 
 ## Osaluettelo
 
+| | |
+|---|---|
+| ![TP4056 USB-C suojapiirillä](../../images/03_komponentit_ja_tilaus/24_tp4056_usbc_suojapiiri.png) | ![Akku LP752030](../../images/03_komponentit_ja_tilaus/25_akku_LP752030_300mAh.png) |
+| *TP4056-moduuli (USB-C, suojapiiri)* | *Akku LP752030, 300 mAh* |
+
+
 | Määrä | Osa | Viite | Huom. |
 |---|---|---|---|
 | 1 | ESP32-C3 Super Mini (perusversio, ei Plus) | J1, J2 | 22,5 × 18 mm, rivien väli 15,24 mm |

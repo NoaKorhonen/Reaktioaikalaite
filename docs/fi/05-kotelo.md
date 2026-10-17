@@ -23,7 +23,7 @@ Netistä ladatut 3D-mallit eivät aina vastanneet oikeita osia, joten jokainen m
 | TP4056 (ladattu) | liian kapea, reiät eri kohdissa kuin oikeassa moduulissa | uusi malli piirilevyn jalanjäljen koordinaateista |
 | Summeri (KiCad) | Ø 12 × 9,5 mm, oikea BPT-14X Ø 13,8 × 7,5 mm | uusi malli valmistajan mitoista |
 
-TP4056:n ja summerin uudet STEP-mallit generoitiin skriptillä (Claude). TP4056-mallin reiät laskettiin suoraan KiCadin `TP4056_MNK401`-jalanjäljestä, joten ne vastaavat piirilevyä. Summerin mitat ovat Bestarin datalehdestä.
+TP4056:n ja summerin uudet STEP-mallit generoitiin skriptillä. TP4056-mallin reiät laskettiin suoraan KiCadin `TP4056_MNK401`-jalanjäljestä, joten ne vastaavat piirilevyä. Summerin mitat ovat Bestarin datalehdestä.
 
 SolidWorksissa STEP-tiedostot kannattaa avata *3D Interconnect* pois päältä (*Tools → Options → System Options → Import*). Muuten tuotuja osia ei voi muokata.
 
@@ -45,7 +45,7 @@ MPU on kiinni levyssä yhdellä piikkirivillä, joten ilman tukea se on uloke, j
 
 ## Ensimmäinen kotelo-luonnos
 
-Ensimmäinen luonnos generoitiin skriptillä (Claude) piirilevyn STEP-tiedoston reikien ja komponenttien korkeuksien perusteella. Se on lähtökohta omalle SolidWorks-mallille, ei valmis kotelo.
+Ensimmäinen luonnos generoitiin skriptillä piirilevyn STEP-tiedoston reikien ja komponenttien korkeuksien perusteella. Se on lähtökohta omalle SolidWorks-mallille, ei valmis kotelo.
 
 - Ulkomitat **52 × 88 × 20 mm**, akku levyn vieressä.
 - Pohja: tornit levyn alla, kaksi kulmapilaria, akun kehto, USB-C-aukko.

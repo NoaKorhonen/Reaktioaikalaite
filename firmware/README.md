@@ -5,7 +5,7 @@ ESP32-C3 Super Mini, Arduino-ympäristö. Kirjastot / libraries: Adafruit SSD130
 ## Suomeksi
 
 ### Versio V1 (simulaatio)
-[`wokwi-v1/wokwi-v1.ino`](wokwi-v1/wokwi-v1.ino) on testattu Wokwi-simulaattorissa. Ohjelma kirjoitettiin Clauden kanssa vaiheittain, ja ajastukset ja toiminnot määriteltiin itse.
+[`wokwi-v1/wokwi-v1.ino`](wokwi-v1/wokwi-v1.ino) on testattu Wokwi-simulaattorissa. Ajastukset ja toiminnot määriteltiin simulaatiossa testaamalla.
 
 **Tilakone:** `POIS → VALMIS → VALMISTAUTUU → ODOTTAA → MITTAA → VALMIS`
 
@@ -40,7 +40,7 @@ ESP32-C3 Super Mini, Arduino-ympäristö. Kirjastot / libraries: Adafruit SSD130
 ## In English
 
 ### Version V1 (simulation)
-[`wokwi-v1/wokwi-v1.ino`](wokwi-v1/wokwi-v1.ino) was tested in the Wokwi simulator. It was written step by step together with Claude, and the timings and features were defined by the author.
+[`wokwi-v1/wokwi-v1.ino`](wokwi-v1/wokwi-v1.ino) was tested in the Wokwi simulator. The timings and features were defined by testing in simulation.
 
 **State machine:** `POIS (off) → VALMIS (ready) → VALMISTAUTUU (preparing) → ODOTTAA (waiting) → MITTAA (measuring) → VALMIS`
 

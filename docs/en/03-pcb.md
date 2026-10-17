@@ -22,6 +22,11 @@ The rules are based on the mill's capabilities and the professor's limit (traces
 
 Note: KiCad prefixes label-named nets with "/" (e.g. `/BAT+`). This has to be taken into account when assigning net classes.
 
+![Net classes](../../images/05_piirilevy/41_verkkoluokka_BAT_korjattu.png)
+
+*The "Virta" net class rules only match the right nets once the prefix is included.*
+
+
 ## Footprints
 
 | Part | Footprint |
@@ -62,6 +67,14 @@ Coordinates are measured from the grid origin at the top-left corner of the boar
 7. In rev B the IMU was moved up 0.3 mm and its mounting holes added at (4.0; 40.67) and (19.0; 40.67).
 
 Current coordinates are in the KiCad file.
+
+| | |
+|---|---|
+| ![Parts imported to the board](../../images/05_piirilevy/45_sijoittelu_v1_paallekkaisyydet.png) | ![Real module outlines as user lines](../../images/05_piirilevy/44_moduulien_todelliset_koot.png) |
+| *Parts imported to the board* | *Real module outlines as user lines* |
+| ![Buzzer moved onto the board](../../images/05_piirilevy/49_sijoittelu_v4_summeri_levylla.png) | ![Placement before routing](../../images/05_piirilevy/50_sijoittelu_v5_J6_ylhaalla.png) |
+| *Buzzer moved onto the board* | *Placement before routing* |
+
 
 ## Routing
 

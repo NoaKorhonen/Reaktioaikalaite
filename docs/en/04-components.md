@@ -4,6 +4,12 @@
 
 ## Bill of materials
 
+| | |
+|---|---|
+| ![TP4056 USB-C with protection](../../images/03_komponentit_ja_tilaus/24_tp4056_usbc_suojapiiri.png) | ![LP752030 battery](../../images/03_komponentit_ja_tilaus/25_akku_LP752030_300mAh.png) |
+| *TP4056 module (USB-C, protection)* | *LP752030 battery, 300 mAh* |
+
+
 | Qty | Part | Ref | Note |
 |---|---|---|---|
 | 1 | ESP32-C3 Super Mini (base version, not Plus) | J1, J2 | 22.5 × 18 mm, row spacing 15.24 mm |

@@ -8,7 +8,16 @@ Tähän on koottu havainnot ja virheet, jotka tulivat vastaan suunnittelun aikan
 
 - **Akun suojaus melkein ohittui.** Alkuperäisessä kaaviossa TP4056:n B− ja OUT− olivat molemmat GND-verkossa. Laite olisi toiminut, mutta levyn kupari olisi ohittanut suojapiirin transistorit. Opittu asia: moduulin padit, jotka näyttävät samalta (kaksi miinusta), eivät välttämättä ole samaa verkkoa. Korjauksena tehtiin oma BAT−-verkko. Sama asia tuli vastaan myöhemmin USB-pään IN−-padin kanssa.
 - **Väärä symboli:** OLEDille valittiin aluksi 8-pinninen symboli, vaikka moduulissa on 4 pinniä.
+
+  | | |
+  |---|---|
+  | ![Ennen: OLED 8-pinnisellä symbolilla](../../images/02_kytkentakaavio/11_mpu_oled_virhe_oled_8_pinnia.png) | ![Jälkeen: korjattu 4-pinniseksi](../../images/02_kytkentakaavio/12_mpu_oled_korjattu.png) |
+  | *Ennen: OLED 8-pinnisellä symbolilla* | *Jälkeen: korjattu 4-pinniseksi* |
+
 - **ERC-virheet virtapinneistä:** KiCad ei tiedä, että moduulin virtapinniin tulee jännite ulkoisesta lähteestä. PWR_FLAG-merkinnät poistivat virheet.
+
+  ![ERC-virheet ennen PWR_FLAG-merkintöjä](../../images/02_kytkentakaavio/17_erc_virheet_pwr_flag.png)
+
 - **Verkkojen nimet** kannattaa valita tehtävän mukaan (VBAT, BAT−), ei moduulin padimerkintöjen mukaan (OUT+, B−). Sama verkko kulkee monen osan kautta, ja nimen pitää kertoa sen merkitys.
 
 ## Pinnien vaihto (pin swapping)
@@ -18,7 +27,7 @@ Kaaviota piirtäessä pinnit valittiin vapaasti, mutta piirilevyllä selvisi, et
 ## Jalanjäljet ja mitat
 
 - **TP4056-moduuli ei noudata 2,54 mm:n jakoa.** Muut moduulit (ESP, MPU ja OLED) sopivat suoraan, koska ne käyttävät vakiopiikkirimoja. TP4056:n padit taas ovat eri valmistajilla eri kohdissa. Tähän moduuliin tarvittiin oma jalanjälki, joka tehtiin kuvan ja viivaimen avulla.
-- **Myös avustajan antama tieto voi olla väärin.** Clauden ensimmäinen TP4056-padijärjestys oli peilikuva. Se huomattiin vertaamalla jalanjälkeä moduulin kuvaan ennen kuin mitään jyrsittiin. Väärällä järjestyksellä akku olisi kytkeytynyt väärin päin.
+- **Lähteiden tieto pitää tarkistaa.** Ensimmäinen arvioitu TP4056-padijärjestys oli peilikuva. Se huomattiin vertaamalla jalanjälkeä moduulin kuvaan ennen kuin mitään jyrsittiin. Väärällä järjestyksellä akku olisi kytkeytynyt väärin päin.
 - **Paperitesti löysi virheen, jota CAD ei löytänyt.** USB-pään padit olivat 0,4 mm liian kaukana toisistaan. CAD-kokoonpano vertasi levyä netistä ladattuun malliin, mutta vain paperitesti vertasi levyä oikeaan moduuliin.
 - **Netistä ladatut 3D-mallit voivat olla epätarkkoja.** ESP-mallin rivien väli oli 18 mm oikean 15,24 mm:n sijaan, ja KiCadin summerimalli oli eri kokoinen kuin ostettu summeri. Mallit tarkistetaan mittaamalla ennen kuin niihin luotetaan.
 - Moduulien jalanjäljet näyttävät vain piikkirimat, joten moduulin todellinen koko pitää piirtää apuviivoiksi.
@@ -27,6 +36,12 @@ Kaaviota piirtäessä pinnit valittiin vapaasti, mutta piirilevyllä selvisi, et
 
 - **Nimiöverkkojen etuliite:** KiCad lisää nimiöillä nimetyille verkoille etuliitteen "/". Ilman sitä verkkoluokan sääntö ei osu oikeaan verkkoon.
 - **Ruudukon origo:** tarkka sijoittelu *Sijoita suhteessa* -toiminnolla (Shift+P) toimii vain, jos origo on oikeassa kohdassa.
+
+  | | |
+  |---|---|
+  | ![Väärä origo J1:n kulmassa](../../images/05_piirilevy/53_vaara_origo_J1_sivun_kulmassa.png) | ![Oikea origo levyn vasemmassa yläkulmassa](../../images/05_piirilevy/52_ruudukon_origo.png) |
+  | *Väärä origo J1:n kulmassa* | *Oikea origo levyn vasemmassa yläkulmassa* |
+
 - **Johdotusjärjestys:** ensin vedetty pitkä BAT+-johdin kiersi OLEDin ympäri ja muodosti "muurin", joka esti muita reittejä. Ratsulangat kannattaa katsoa ensin ja miettiä, voiko osia siirtää tai kääntää.
 - **Saarekkeet kuparitäytössä:** kun johdin sulkee kanavan, osa GND-padeista jää irti muusta maasta. Saarekkeet syntyivät usein silmukoista, joissa verkko palasi samaan ESP:n liittimeen. Ne korjattiin siirtämällä johtimia ja osia. Muutama korjausidea, kuten J6:n siirto oikealle ja summerin kääntö, oli omia.
 - **Komponentin sisäinen kytkentä siltana:** napin samannumeroiset jalat ovat sisäisesti yhteydessä, joten nappi toimii siltana ilman hyppylankaa. Ratkaisu pitää perustella ja tarkistaa yleismittarilla.

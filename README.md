@@ -73,6 +73,4 @@ KiCad (schematic and PCB), Wokwi (simulation before buying parts), Arduino frame
 
 Noa Korhonen, mechatronics student, University of Oulu.
 
-An AI assistant (Claude) was used in this project. Its role is stated openly:
-- **Noa:** design decisions and choices, schematic, PCB placement and routing in KiCad, measurements of the physical parts, paper tests, milling, CAD assembly.
-- **Claude:** explaining electrical design concepts, reviewing plans and suggesting alternatives, the V1 firmware draft, script-generated 3D models (TP4056 module, buzzer, first enclosure draft), and writing this documentation from the conversation history, including the explanations and calculations for the schematic parts.
+An AI assistant was used in this project for information search, learning electrical design concepts and reviewing plans, and to speed up tasks such as drafting firmware, auxiliary 3D models and this documentation. The project's ideas, design decisions, PCB design and fabrication, and CAD work are the author's own.
