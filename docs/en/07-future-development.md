@@ -19,7 +19,7 @@ The PCBWay board considered earlier had three buttons. The idea was to use one a
 - firmware pins to match the PCB, and battery voltage display (BAT_ADC)
 - calibrate the movement threshold with the real device at the hip
 - USB-C opening plug
-- belt clip for the enclosure
+- first enclosure print and tolerance corrections (the belt clip is modelled)
 - a 100 nF capacitor between BAT_ADC and GND to smooth the reading (optional)
 
 ## Prototype vs. production version

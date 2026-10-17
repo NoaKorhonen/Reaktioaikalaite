@@ -6,11 +6,15 @@ Vyötärölle kiinnitettävä laite, joka mittaa pikajuoksijan reaktioajan läht
 
 Laite on tehty omaan harjoitteluun eikä ole kilpailukäyttöön hyväksytty ajanottolaite. Tulokset kuvaavat kehitystä, eivät virallista reaktioaikaa: lantiolta mitattu liike alkaa myöhemmin kuin lähtötelineiden voima-anturien havaitsema liike.
 
+![Reaktioaikalaite: kotelon 3D-malli](images/06_kotelo/58_kotelo_kansi_edesta.png)
+
+*Kotelon 3D-malli ([katso selaimessa](hardware/cad/reaktioaikalaite_kokoonpano.stl)).*
+
 > **Tila (16.10.2026):**
 > - Piirilevyn **versio A** on jyrsitty, ja sillä tehtiin sovitustesti: kaikki komponentit mahtuvat paikalleen. Moduuleja ei juoteta versioon A.
 > - **Versio B** on suunniteltu ja DRC:n mukaan puhdas (MPU:n M3-kiinnitysreiät, TP4056:n tukipadit, paperitestillä korjatut padien paikat). Jyrsintä on suunniteltu seuraavalle koululla käynnille.
 > - Ohjelmiston **V1-logiikka** toimii Wokwi-simulaattorissa. Pinnit päivitetään piirilevyn mukaisiksi.
-> - **Kotelon** 3D-kokoonpano on työn alla SolidWorksissa.
+> - **Kotelon** 3D-malli (pohja, kansi, vyöklipsi, nailonkiinnikkeet) on valmis ja koottu piirilevyn kanssa SolidWorksissa (17.10.2026). Tulostamatta.
 
 ## Toimintaperiaate
 
@@ -49,7 +53,7 @@ Kaikki osat on koottu itse suunnitellulle **yksipuoliselle piirilevylle (47 × 6
 | [2. Kytkentäkaavio](docs/fi/02-kytkentakaavio.md) | osat, pinnit, virransyöttö ja akun suojaus |
 | [3. Piirilevy](docs/fi/03-piirilevy.md) | suunnittelusäännöt, oma TP4056-jalanjälki, johdotus, kuparitäyttö, versiot A ja B |
 | [4. Komponentit](docs/fi/04-komponentit.md) | osaluettelo, ostettavat ja tarkistettavat asiat |
-| [5. Kotelo](docs/fi/05-kotelo.md) | CAD-kokoonpano, kiinnitykset, mitat |
+| [5. Kotelo](docs/fi/05-kotelo.md) | CAD-kokoonpano, kiinnitykset, nappi, vyöklipsi, mitat |
 | [6. Opitut asiat](docs/fi/06-opitut-asiat.md) | havainnot ja virheet suunnittelun aikana |
 | [7. Jatkokehitys](docs/fi/07-jatkokehitys.md) | monilaiteversio, prototyyppi vs. tuotantoversio |
 | [Ohjelmisto](firmware/README.md) | toiminta, tilakone, pinnit |

@@ -6,11 +6,15 @@ A waist-mounted device that measures a sprinter's reaction time from the start s
 
 The device is built for personal training. It is not a certified competition timing system. The results track progress, not official reaction time: movement measured at the hip starts later than the force a sensor in the starting blocks would detect.
 
+![Reaction time device: enclosure 3D model](images/06_kotelo/58_kotelo_kansi_edesta.png)
+
+*Enclosure 3D model ([view in the browser](hardware/cad/reaktioaikalaite_kokoonpano.stl)).*
+
 > **Status (16 October 2026):**
 > - PCB **revision A** has been milled and used for a fit test: all components fit. No modules will be soldered to rev A.
 > - **Revision B** is designed and passes DRC (M3 mounting holes for the IMU, support pads for the TP4056, pad positions corrected after a paper test). Milling is planned for the next lab visit.
 > - The firmware **V1 logic** works in the Wokwi simulator. Pins will be updated to match the PCB.
-> - The **enclosure** 3D assembly is in progress in SolidWorks.
+> - The **enclosure** 3D model (base, lid, belt clip, nylon fasteners) is complete and assembled with the PCB in SolidWorks (17 Oct 2026). Not printed yet.
 
 ## How it works
 
@@ -49,7 +53,7 @@ Everything sits on a self-designed **single-sided PCB (47 × 60 mm)** milled on 
 | [2. Schematic](docs/en/02-schematic.md) | parts, pins, power path and battery protection |
 | [3. PCB](docs/en/03-pcb.md) | design rules, custom TP4056 footprint, routing, copper pour, revisions A and B |
 | [4. Components](docs/en/04-components.md) | bill of materials, purchases and checks |
-| [5. Enclosure](docs/en/05-enclosure.md) | CAD assembly, mounting, dimensions |
+| [5. Enclosure](docs/en/05-enclosure.md) | CAD assembly, fastening, button, belt clip, dimensions |
 | [6. Lessons learned](docs/en/06-lessons-learned.md) | observations and mistakes during design |
 | [7. Future development](docs/en/07-future-development.md) | multi-device version, prototype vs. production |
 | [Firmware](firmware/README.md) | operation, state machine, pins |
