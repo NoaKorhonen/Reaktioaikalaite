@@ -75,7 +75,7 @@ Lisää: [Kytkentäkaavio](docs/fi/02-kytkentakaavio.md) · [Komponentit](docs/f
 | v2 | B | suunnitteilla: anturin jalanjälki ylösalaista asennusta varten, alasveto summerin pinniin |
 
 <p align="center">
-  <img src="images/07_syksy_2026/61_piirilevy_v2_xiao_esp32c6.png" width="420" alt="Piirilevyn v2 asettelu KiCadissa: XIAO ESP32-C6:n piikkirimat oikeassa alakulmassa, MPU6050:n ja OLEDin liittimet, nappi ja summeri vasemmalla, kiinnitysreiät reunoilla; ensimmäiset I2C-johtimet reititetty">
+  <img src="images/05_piirilevy/58_lopullinen_johdotus_v2.png" width="420" alt="Lopullinen v2-levy KiCadissa johdotettuna: XIAO ESP32-C6, MPU6050, OLED, summeri, nappi, vastukset ja akun padit; kaikki johtimet yhdellä kuparikerroksella ja vapaa kupari GND-täyttönä">
   <br><em>Piirilevy v2 KiCadissa marraskuussa 2026. Kun TP4056-laturi osoittautui sopimattomaksi 300 mAh:n akulle, levy suunniteltiin uudelleen XIAO ESP32-C6:n ympärille ja reititettiin yhdelle kuparikerrokselle jyrsimen sääntöjen mukaan.</em>
 </p>
 
