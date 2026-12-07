@@ -6,6 +6,11 @@ The enclosure is designed by the author in **SolidWorks** (student licence) and 
 
 > **Status 7 Dec 2026:** the first prototype was printed and assembled on 30 November 2026. The PCB and lid fit, and all lid screws engage the heat-set inserts correctly. Two issues remain open: the OLED is not aligned with its window, and the button plunger binds under pressure. Corrections have been modelled (enclosure v7, lid v5, plunger v5) and will be verified in the next print. See [Known issues](#known-issues-in-the-prototype).
 
+| | |
+|---|---|
+| ![Finished device from the front, OLED on](../../images/07_syksy_2026/69_valmis_kotelo_edesta.jpg) | ![Finished enclosure from the side, metal belt clip](../../images/07_syksy_2026/70_valmis_kotelo_sivulta_klipsi.jpg) |
+| *Assembled prototype from the front. The display text continues behind the left edge of the window, which shows the window alignment issue (see [known issues](#known-issues-in-the-prototype)).* | *Side profile: lid with its screws and the metal spring clip fastened to the lid.* |
+
 ![Milled PCB from the copper side, printed enclosure and lid](../../images/07_syksy_2026/68_jyrsitty_levy_ja_tulostettu_kotelo.jpg)
 
 *Printed enclosure and lid with the milled board from the copper side. The enclosure shows the OLED window, PCB and corner towers, partition wall, buzzer sound holes and USB-C opening; the lid shows the clip mount.*
