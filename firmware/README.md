@@ -1,66 +1,95 @@
 # Ohjelmisto / Firmware
 
-ESP32-C3 Super Mini, Arduino-ympäristö. Kirjastot / libraries: Adafruit SSD1306, Adafruit GFX, Adafruit MPU6050.
+Seeed Studio XIAO ESP32-C6, Arduino IDE, ESP32-ydin / ESP32 core by Espressif 3.3.12, kortti / board `XIAO_ESP32C6`.
 
 ## Suomeksi
 
-### Versio V1 (simulaatio)
-[`wokwi-v1/wokwi-v1.ino`](wokwi-v1/wokwi-v1.ino) on testattu Wokwi-simulaattorissa. Ajastukset ja toiminnot määriteltiin simulaatiossa testaamalla.
+### Nykyinen tila (7.12.2026)
 
-**Tilakone:** `POIS → VALMIS → VALMISTAUTUU → ODOTTAA → MITTAA → VALMIS`
+Ohjelmisto on kehitetty vaiheittain erillisillä testiohjelmilla koottua piirilevyä vasten:
 
-| Vaihe | Tapahtuma |
-|---|---|
-| Pitkä painallus ≥ 2 s | päälle/pois |
-| Lyhyt painallus < 0,5 s | kuittauspiippaus, valmistautuminen alkaa |
-| 8 s | "valmiit"-ääni |
-| satunnainen 2,5–4 s | lähtöääni, ajanotto alkaa (`millis()`) |
-| liike | reaktioaika = liikkeen hetki − lähtöhetki, tulos näytölle |
+| Ohjelma | Sisältö | Tila |
+|---|---|---|
+| T01 laitteistotesti | kaikki kytkennät ja I2C-laitteet näytölle, I2C-skanneri, väylätesti (SDA/SCL-lepotila) | ✅ |
+| T02 virta ja akku | syvä lepotila, 2 s pitkä painallus päälle/pois, akun varaus taulukosta, automaattinen sammutus 5 min, alijännitesammutus 3,30 V | ✅ toimii laitteessa |
+| T03 MPU-testi | WHO_AM_I ja kiihtyvyys g-yksiköissä | ✅ |
+| T04 reaktiomittaus | T02:n virranhallinta + mittaussarja | valmis, testataan laitteessa; liikekynnys kalibroidaan |
 
-**Liikkeen tunnistus:** ohjelma laskee kiihtyvyyden kokonaissuuruuden kolmesta akselista ja vertaa sitä lepotasoon, joka mitataan käynnistyksessä (noin 9,81 m/s² painovoiman vuoksi). Liike tunnistetaan, kun poikkeama ylittää kynnyksen `KYNNYS = 3.0` m/s². Kynnys kalibroidaan oikealla laitteella: liian matala laukeaa tärinästä, liian korkea ei tunnista kevyttä lähtöä.
+Kansiossa [`wokwi-v1/`](wokwi-v1/wokwi-v1.ino) on alkuperäinen Wokwi-simulaattorissa tehty versio, josta mittauslogiikka lähti liikkeelle.
+
+### Mittaussarja (T04)
+
+1. Tuplapainallus aloittaa sarjan.
+2. 10 s aikaa asettua lähtöasentoon → **"Paikoillenne"**.
+3. 5 s → **"Valmiit"**.
+4. 1 s nostoaika; sen lopussa mitataan lepoasento.
+5. Satunnainen viive 1,0–2,5 s. Liike viiveen aikana on varaslähtö.
+6. Lähtömerkki (300 ms). Ajanotto alkaa samalla hetkellä.
+7. Reaktio = ensimmäinen hetki, jolloin kiihtyvyys poikkeaa lepoasennosta yli kynnyksen `KYNNYS_G` (aluksi 0,25 g). Alle 100 ms on varaslähtö.
+8. Tulosnäytöllä näytetään reaktioaika ja "kohina", eli suurin poikkeama paikallaan ollessa. Kohina-arvon avulla kynnys säädetään: liian matala laukeaa tärinästä, liian korkea ei tunnista kevyttä lähtöä.
+
+### Anturin asetukset
+
+- MPU6050: ±8 g, näytteenotto 1 kHz, digitaalinen alipäästösuodatin 184 Hz (noin 2 ms viive), I2C 400 kHz.
+- Anturi on MPU6050-yhteensopiva klooni (WHO_AM_I = 0x72). Valmiit kirjastot voivat hylätä sen tunnistetarkistuksen takia, joten ohjelma lukee rekisterit suoraan ilman kirjastoa.
+- Anturi on asennettu ylösalaisin, joten akselien etumerkit korjataan ohjelmassa. Laite pöydällä näyttö ylöspäin: Z ≈ ±1 g.
 
 ### Pinnit
 
-| Signaali | Simulaatio (V1) | Piirilevy, versio B |
+| Signaali | XIAO | GPIO |
 |---|---|---|
-| SDA | GPIO4 | **GPIO2** |
-| SCL | GPIO5 | **GPIO4** |
-| BTN | GPIO3 | **GPIO0** |
-| BUZ | GPIO6 | **GPIO1** |
-| BAT_ADC | – | **GPIO3** |
+| BTN (herätys lepotilasta) | D1 | GPIO1 |
+| BAT_ADC | D2 | GPIO2 |
+| SCL | D4 | GPIO22 |
+| SDA | D5 | GPIO23 |
+| BUZ | D10 | GPIO18 |
 
-### Avoimet asiat ennen piirilevyä
-- [ ] Pinnit piirilevyn mukaisiksi, esimerkiksi `Wire.begin(2, 4)` (SDA, SCL).
-- [ ] `randomSeed(analogRead(0))`: GPIO0 on piirilevyllä napin pinni (ylösvedetty), joten se ei anna satunnaista arvoa. ESP32:n `esp_random()` on parempi siemen.
-- [ ] **Summeri on aktiivinen** (BPT-14X, sisäinen oskillaattori). `tone()`-funktion eri taajuudet eivät todennäköisesti kuulosta erilaisilta. Äänimerkit erotetaan kestolla ja piippausten määrällä, ja tämä testataan oikealla summerilla.
-- [ ] Akun jännitteen luku (BAT_ADC) ja näyttö.
-- [ ] Syvä lepotila ja herätys napista.
-- [ ] Liikekynnyksen kalibrointi.
+`Wire.begin(23, 22)` (SDA, SCL): järjestys on päinvastainen kuin XIAO:n oletus, koska piirilevyn johtimet eivät muuten risteäisi.
+
+### Ohjelman lataus lepotilassa olevaan laitteeseen
+
+Akku pitää XIAO:n virroissa, joten USB:n kytkeminen ei käynnistä sitä uudelleen. Menettely: USB kiinni → pidä B-nappia → paina ja vapauta R → vapauta B → (portti voi vaihtua) → Upload → paina R.
+
+Summeri voi soida latauksen aikana, koska ohjelma ei silloin ohjaa sen pinniä. Tämä on vaaratonta, ja seuraavaan piirilevyversioon lisätään alasvetovastus.
 
 ## In English
 
-### Version V1 (simulation)
-[`wokwi-v1/wokwi-v1.ino`](wokwi-v1/wokwi-v1.ino) was tested in the Wokwi simulator. The timings and features were defined by testing in simulation.
+### Current status (7 Dec 2026)
 
-**State machine:** `POIS (off) → VALMIS (ready) → VALMISTAUTUU (preparing) → ODOTTAA (waiting) → MITTAA (measuring) → VALMIS`
+The firmware was developed step by step with separate test sketches on the assembled board:
 
-| Step | Event |
-|---|---|
-| Long press ≥ 2 s | on/off |
-| Short press < 0.5 s | acknowledge beep, preparation starts |
-| 8 s | "set" sound |
-| random 2.5–4 s | start sound, timing starts (`millis()`) |
-| movement | reaction time = movement time − start time, shown on display |
+| Sketch | Contents | Status |
+|---|---|---|
+| T01 hardware test | all connections and I2C devices on the display, I2C scanner, bus test (SDA/SCL idle state) | ✅ |
+| T02 power and battery | deep sleep, 2 s long press on/off, battery level from a lookup table, auto-off after 5 min, low-voltage shutdown at 3.30 V | ✅ works on the device |
+| T03 IMU test | WHO_AM_I and acceleration in g | ✅ |
+| T04 reaction measurement | T02 power management + measurement sequence | complete, being tested on the device; movement threshold to be calibrated |
 
-**Movement detection:** the program computes the total acceleration magnitude from the three axes and compares it to a rest level measured at startup (about 9.81 m/s² due to gravity). Movement is detected when the deviation exceeds `KYNNYS = 3.0` m/s² (threshold). The threshold is calibrated with the real device: too low triggers on vibration, too high misses a light start.
+The folder [`wokwi-v1/`](wokwi-v1/wokwi-v1.ino) contains the original version made in the Wokwi simulator, where the measurement logic started.
+
+### Measurement sequence (T04)
+
+1. A double press starts the sequence.
+2. 10 s to get into the starting position → **"On your marks"**.
+3. 5 s → **"Set"**.
+4. 1 s to rise; the rest position is recorded at its end.
+5. Random delay of 1.0–2.5 s. Movement during the delay is a false start.
+6. Start signal (300 ms). Timing starts at the same moment.
+7. Reaction = the first moment the acceleration deviates from the rest position by more than the threshold `KYNNYS_G` (initially 0.25 g). Under 100 ms is a false start.
+8. The result screen shows the reaction time and the "noise", i.e. the largest deviation while still. The noise value is used to tune the threshold: too low triggers on vibration, too high misses a light start.
+
+### Sensor settings
+
+- MPU6050: ±8 g, 1 kHz sample rate, digital low-pass filter 184 Hz (about 2 ms delay), I2C 400 kHz.
+- The sensor is an MPU6050-compatible clone (WHO_AM_I = 0x72). Ready-made libraries can reject it because of the ID check, so the firmware reads the registers directly without a library.
+- The sensor is mounted upside down, so the axis signs are corrected in firmware. Device on a table, display up: Z ≈ ±1 g.
 
 ### Pins
-See the table above (Simulation vs. PCB rev B).
 
-### Open items before the PCB
-- [ ] Update pins to match the PCB, e.g. `Wire.begin(2, 4)` (SDA, SCL).
-- [ ] `randomSeed(analogRead(0))`: GPIO0 is the button pin on the PCB (pulled up), so it gives no randomness. ESP32's `esp_random()` is a better seed.
-- [ ] **The buzzer is active** (BPT-14X, built-in oscillator), so different `tone()` frequencies will probably not sound different. Tell the signals apart by duration and number of beeps, and test with the real buzzer.
-- [ ] Battery voltage reading (BAT_ADC) and display.
-- [ ] Deep sleep and wake from the button.
-- [ ] Movement threshold calibration.
+See the table above. `Wire.begin(23, 22)` (SDA, SCL): the order is the reverse of the XIAO's default, because the PCB traces would otherwise cross.
+
+### Uploading to a sleeping device
+
+The battery keeps the XIAO powered, so plugging in USB does not restart it. Procedure: connect USB → hold B → press and release R → release B → (the port may change) → Upload → press R.
+
+The buzzer may sound during upload because the firmware is not driving its pin. This is harmless, and a pull-down resistor is added in the next board revision.

@@ -22,7 +22,19 @@ Tähän on koottu havainnot ja virheet, jotka tulivat vastaan suunnittelun aikan
 
 ## Pinnien vaihto (pin swapping)
 
-Kaaviota piirtäessä pinnit valittiin vapaasti, mutta piirilevyllä selvisi, että ne aiheuttivat risteyksiä ja pitkiä kiertoja. ESP32-C3:n GPIO-matriisin ansiosta I2C ja digitaalipinnit voi ohjata lähes mihin tahansa pinniin, joten pinnijärjestys muutettiin vastaamaan osien järjestystä levyllä. Muutos tehtiin kaavioon, piirilevyyn ja ohjelmaan. Rajoitukset pitää silti tarkistaa: ADC-kanavat, herätyspinnit, strapping-pinnit ja USB-pinnit.
+Kaaviota piirtäessä pinnit valittiin vapaasti, mutta piirilevyllä selvisi, että ne aiheuttivat risteyksiä ja pitkiä kiertoja. ESP32:n GPIO-matriisin ansiosta I2C ja digitaalipinnit voi ohjata lähes mihin tahansa pinniin, joten pinnijärjestys muutettiin vastaamaan osien järjestystä levyllä. Muutos tehtiin kaavioon, piirilevyyn ja ohjelmaan. Rajoitukset pitää silti tarkistaa: ADC-kanavat, herätyspinnit, strapping-pinnit ja USB-pinnit. Samaa menetelmää käytettiin uudelleen, kun levy suunniteltiin uudelleen XIAO ESP32-C6:lle.
+
+## Käyttöönotto ja vianetsintä
+
+- **Moduulin jalanjäljen pinnijärjestys tarkistetaan oikeasta moduulista ja huomioiden, kummalta puolelta se asennetaan.** MPU:n jalanjälki oli peilikuva GY-521:n todellisesta pinnijärjestyksestä. Moduulin asentaminen toiselta puolelta peilaa järjestyksen uudelleen.
+- **Jatkuvuusmittaus kaaviota vastaan ei löydä jalanjälkivirhettä.** Johtimet noudattivat kaaviota täydellisesti; virhe oli padien fyysisessä järjestyksessä. Mittaa moduulin painettuihin pinninimiin asti.
+- **Virtaledi kertoo vain, että jännitettä on.** MPU:n ledi paloi suojadiodin kautta, vaikka anturin syöttö oli väärässä pinnissä.
+- **Vianetsintä poissulkemalla:** OLED vastasi samalla väylällä, joten ohjelmisto ja väylä voitiin sulkea pois ennen kuin laitteistoon koskettiin.
+- **Väylän lepotilan lukeminen on nopea oikosulkutesti.** SDA:n ja SCL:n pitää olla levossa molempien 1. SDA = 1, SCL = 0 osoitti suoraan, että SCL oli oikosulussa maahan, ilman yleismittaria.
+- **Tinasillat tarkistetaan uudelleenjuotoksen jälkeen.** GY-521:ssä GND ja SCL ovat vierekkäiset pinnit.
+- **Kloonit voivat poiketa alkuperäisestä.** MPU vastaa WHO_AM_I = 0x72 eikä 0x68, ja valmiit kirjastot voivat hylätä sen. Rekisterien lukeminen suoraan poistaa riippuvuuden.
+- **Pinnit, joita ohjelma ei ohjaa, tarvitsevat määritellyn tilan.** Aktiivinen summeri soi latauksen ja ohjelman latauksen aikana, koska sen ohjauspinni kelluu. Alasvetovastus korjaa tämän seuraavassa versiossa.
+- **Vaikeaa korjausta ei kannata pakottaa.** 0603-vastuksen vaihto TP4056-moduuliin ei onnistunut käsin. Siirtyminen mikrokontrollerikorttiin, jossa on sopiva sisäänrakennettu laturi, oli siistimpi ratkaisu kuin moduulin korjaamisen jatkaminen.
 
 ## Jalanjäljet ja mitat
 
@@ -52,9 +64,13 @@ Kaaviota piirtäessä pinnit valittiin vapaasti, mutta piirilevyllä selvisi, et
 - **Uloke-moduuli värähtelee.** MPU yhden piikkirivin varassa on kuin ulokepalkki, ja kiihtyvyysanturi mittaa myös oman värähtelynsä. Kiinnitys molemmista päistä on mittauksen kannalta tärkeä, ei vain mekaaninen asia.
 - **Ruuviliitos pitää puristuksella, ei reiän tiukkuudella.** Väljä reikä on konetekniikassa normaali käytäntö (esim. M3-ruuville 3,2 mm). Moduulin tarkan paikan määrää juotettu piikkirima.
 - **Jyrsityn levyn alapinta on paljasta kuparia.** Kaikki, mikä koskettaa sitä (mutterit, aluslevyt, tornit), pitää suunnitella sen mukaan.
+- **Oikea osa mitataan ennen kuin sen tila lukitaan.** Akun paksuudeksi arvioitiin ensin noin 6 mm; todellinen paksuus on 7,5 mm. Suunniteltu 2 mm:n vaahtomuovi ei mahtunut.
+- **Lyhytliikkeinen kytkin jättää pienen toleranssi-ikkunan.** Painonappi liikkuu vain 0,25 mm, mikä on suunnilleen FDM-tulostuksen mittaheiton suuruinen. Painimen laippa, tornin korkeus ja kytkimen korkeus muodostavat toleranssiketjun, ja ensimmäinen painin jäi puristukseen. Tällaiset osat kannattaa iteroida nopeilla testitulosteilla.
+- **Korjauksen suunta tarkistetaan.** Yksi OLED-ikkunan korjaus siirsi ikkunaa väärään suuntaan. Korjaus kannattaa kirjata suhteessa osan nimettyyn pintaan ja tarkistaa kokoonpanossa ennen tulostusta.
+- **Lämpöinsertit mutterien sijaan.** Insertit antoivat siistimmän rakenteen ja kierteen, joka kestää toistuvat avaukset. Porrastettu reikä toimii toistettavana syvyysrajoittimena insertin painamisessa.
 
 ## Työtapa
 
-- **Testaa ennen kuin juotat.** Versiota A käytettiin sovitukseen ja mittauksiin juottamatta moduuleja, jotta samat moduulit voidaan siirtää versioon B. Ohjelma testataan koekytkentälevyllä.
-- **Iteroi versioittain.** Uutta levyä ei tehty pelkän yhden korjauksen takia, vaan havainnot kerättiin, ja versioon B tehtiin kaikki korjaukset kerralla.
-- **Tunnista, milloin pysähtyä.** TP4056-mallin korjaaminen SolidWorksissa vei tunteja ilman tulosta. Kotelon kannalta riittävä tarkkuus oli jo saavutettu, joten työ siirrettiin toiseen tapaan (skriptillä generoitu malli).
+- **Testaa ennen kuin juotat.** Ensimmäistä levyä käytettiin sovitukseen ja mittauksiin juottamatta moduuleja. Ohjelmisto testattiin vaihe vaiheelta kootulla levyllä erillisillä testiohjelmilla (T01–T04) ennen varsinaista mittausohjelmaa.
+- **Iteroi versioittain.** Uutta levyä ei tehty pelkän yhden korjauksen takia. MPU:n virhe korjattiin olemassa olevalle levylle, ja havainnot kerätään seuraavaan versioon.
+- **Tunnista, milloin pysähtyä.** Ladatun TP4056-mallin korjaaminen SolidWorksissa vei tunteja ilman tulosta. Kotelon kannalta riittävä tarkkuus oli jo saavutettu, joten työ siirrettiin toiseen tapaan.
