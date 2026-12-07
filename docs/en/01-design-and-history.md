@@ -11,7 +11,7 @@ The goal is a training device that measures sprint-start reaction time without a
 - splash- and sweat-resistant (not fully waterproof, but like a phone: usable on a sports field in light rain)
 - easy to use with a single button
 
-The aim is a working prototype for the portfolio by the end of 2026.
+The aim was a working prototype for the portfolio by the end of 2026. The first complete prototype was assembled on 30 November 2026.
 
 ## Timeline
 
@@ -25,6 +25,14 @@ The aim is a working prototype for the portfolio by the end of 2026.
 | 11–12 Oct | Routing and copper pour, pin order optimisation, battery protection fix (BAT−), custom TP4056 footprint. |
 | 12–14 Oct | **Revision A milled**, fit test passed. IMU mounting holes added for revision B. |
 | 15–16 Oct | TP4056 support pads, paper test and pad correction. PCB 3D model exported to SolidWorks and enclosure assembly started. |
+| 17–24 Oct | A concept enclosure model was used as an idea bank. The author started modelling the final enclosure in SolidWorks. Belt clip chosen: a metal spring clip taken from a tape measure. |
+| 1 Nov | Complete SolidWorks assembly (PCB, modules, enclosure, lid, fasteners) checked for collisions and clearances. Through-bolting replaced by heat-set threaded inserts. |
+| 3 Nov | **Design v2: XIAO ESP32-C6.** Replacing the TP4056's charge-current resistor by hand did not succeed, so the ESP32-C3 Super Mini and the TP4056 module were replaced by a XIAO ESP32-C6 with a built-in charger. Pin order re-optimised, resistors changed to through-hole. |
+| 8 Nov | v2 routing complete. Decision to solder the battery wires directly to the board. |
+| 16 Nov | Board milled and assembled. First hardware test: program upload, OLED, button, buzzer and battery voltage work. The IMU does not respond. |
+| 16–23 Nov | Fault isolation: the IMU footprint's pin order was mirrored. Fixed by mounting the module upside down, then a solder bridge (GND–SCL) found and removed. **All parts work.** |
+| 23 Nov | Power management firmware (on/off, deep sleep, battery level) works on the device. Reaction measurement firmware written. Lid pockets for screw heads and pin headers modelled. |
+| **30 Nov** | **First complete prototype assembled** in the printed enclosure. Screws and inserts fit correctly. The OLED is offset from its window and the button plunger binds. Corrections modelled the same day (enclosure v7, lid v5, plunger v5). |
 
 ## Mounting position
 
@@ -58,6 +66,12 @@ The thickness target was about 15 mm for comfort. Stacking the battery under the
 ### 5. PCB design and fabrication
 The schematic and PCB were designed in KiCad, as a first KiCad project. The professor's guideline for the mill: no other practical limits, but traces must not be narrower than 0.5 mm. See [PCB](03-pcb.md).
 
+### 6. Switch to the XIAO ESP32-C6
+The first design used an ESP32-C3 Super Mini and a separate TP4056 charging module. The TP4056 module's default charging current (about 1000 mA) is far too high for a 300 mAh battery, and lowering it requires replacing a 0603-size resistor on the module. That replacement did not succeed by hand. Instead of a workaround, the microcontroller board was changed to a Seeed Studio XIAO ESP32-C6, whose built-in charger (SGM40567) is set to about 120 mA (0.4 C for this battery). The change removed the TP4056 module and its diode from the board, and the board was re-routed with an optimised pin order. See [Schematic](02-schematic.md).
+
+### 7. Bring-up and first prototype
+The v2 board was milled and assembled in November. The first test found a mirrored IMU footprint, which was fixed by mounting the module upside down ([PCB](03-pcb.md#imu-footprint-error-and-fix)). After that, every part of the circuit worked. The device was assembled into the self-designed printed enclosure on 30 November 2026. Two mechanical issues remain open: OLED alignment and the button plunger ([Enclosure](05-enclosure.md#known-issues-in-the-prototype)).
+
 ## Key decisions
 
 | Decision | Reason |
@@ -70,9 +84,14 @@ The schematic and PCB were designed in KiCad, as a first KiCad project. The prof
 | Battery next to the board | stacked, the device would have been about 22 mm thick |
 | On/off with the button and deep sleep | no separate power switch; module power LEDs removed to reduce consumption |
 | LP752030 300 mAh battery | LiPo with protection; a drone battery without protection was rejected |
-| TP4056 R_PROG 1.2 kΩ → 5.1 kΩ | charging current about 1000 mA → about 235 mA, suitable for 300 mAh |
-| Battery negative on its own net (BAT−) | otherwise the battery protection would have been bypassed ([schematic](02-schematic.md#battery-protection-and-the-bat-net)) |
-| Pin order chosen for routing | the ESP32-C3's GPIO matrix allows I2C and digital pins to be assigned freely |
-| No antenna keepout in this revision | the current version doesn't use the radio; a keepout would have cut the ground path |
-| M3 mounting holes for the IMU (rev B) | a sensor hanging from one pin header vibrates and disturbs the measurement |
+| XIAO ESP32-C6 instead of ESP32-C3 Super Mini + TP4056 (v2) | built-in charger at a suitable current (about 120 mA), fewer parts on the board, one USB-C port for charging and programming |
+| Pin order chosen for routing | the ESP32's GPIO matrix allows I2C and digital pins to be assigned freely |
+| Through-hole resistors lying flat | easier to solder on a milled board than 1206 SMD parts, and they can act as bridges for traces |
+| Battery wires soldered directly to the board | a friction connector could loosen from impacts in sprint starts and would add height |
+| Antenna keepout under the XIAO's antenna (v2) | keeps the radio usable for the multi-device version |
+| M3 mounting holes for the IMU | a sensor hanging from one pin header vibrates and disturbs the measurement |
+| IMU mounted upside down | fixes the mirrored footprint without a new board; kept intentionally in the next revision |
+| Own enclosure design in SolidWorks | the concept model was only an idea bank; the final design is modelled by the author |
+| Heat-set threaded inserts in the enclosure | repeatable openings without wearing the plastic thread, no loose nuts |
+| Metal spring clip from a tape measure | more durable and reliable than a printed plastic clip |
 | USB-C opening not sealed in this version | a plug can be added later |

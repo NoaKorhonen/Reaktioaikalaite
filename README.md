@@ -2,79 +2,146 @@
 
 *[Suomenkielinen versio](README.fi.md)*
 
-A waist-mounted device that measures a sprinter's reaction time from the start signal to the first movement. It gives a buzzer start signal after a random delay, detects the start of movement with an accelerometer, and shows the reaction time on a small OLED display.
+A waist-mounted device that measures a sprinter's reaction time from the start signal to the first movement. It gives the start commands and a buzzer start signal after a random delay, detects the start of movement with an accelerometer, and shows the reaction time on an OLED display.
 
-The device is built for personal training. It is not a certified competition timing system. The results track progress, not official reaction time: movement measured at the hip starts later than the force a sensor in the starting blocks would detect.
+The project was designed and built entirely by the author during autumn 2026: schematic and PCB in KiCad, milling and soldering the board, the enclosure in SolidWorks and 3D printing, and the embedded firmware in the Arduino framework. The project is now in its **final stage**: the first complete prototype was assembled on 30 November 2026, and the last mechanical corrections have been modelled.
 
-![Reaction time device: enclosure 3D model](images/06_kotelo/58_kotelo_kansi_edesta.png)
+The device is built for personal training. It is not a certified competition timing system. Movement measured at the hip starts later than the force a sensor in the starting blocks would detect, so the results track progress, not official reaction time.
 
-*Enclosure 3D model ([view in the browser](hardware/cad/reaktioaikalaite_kokoonpano.stl)).*
+[FILL IN: photo of the assembled prototype]
 
-> **Status (16 October 2026):**
-> - PCB **revision A** has been milled and used for a fit test: all components fit. No modules will be soldered to rev A.
-> - **Revision B** is designed and passes DRC (M3 mounting holes for the IMU, support pads for the TP4056, pad positions corrected after a paper test). Milling is planned for the next lab visit.
-> - The firmware **V1 logic** works in the Wokwi simulator. Pins will be updated to match the PCB.
-> - The **enclosure** 3D model (base, lid, belt clip, nylon fasteners) is complete and assembled with the PCB in SolidWorks (17 Oct 2026). Not printed yet.
+## Project highlights
+
+| Area | What was done |
+|---|---|
+| **Electronics** | Custom single-sided 47 × 60 mm PCB, milled and soldered in-house. No jumper wires: crossings avoided by pin swapping and by using components as bridges. |
+| **Mechanics** | Own enclosure in SolidWorks (52.5 × 85 × 17.8 mm), heat-set inserts, metal spring clip, full-assembly collision and clearance check before printing. |
+| **Embedded software** | Power management with deep sleep, battery monitoring, measurement sequence with false-start detection, IMU registers read directly without a library. |
+| **Testing and fault finding** | Step-by-step bring-up with test sketches (T01–T04). A mirrored sensor footprint was found by elimination and fixed without a new board. |
 
 ## How it works
 
-1. A long press (~2 s) turns the device on or off.
-2. A short press starts a measurement, and the device acknowledges it with a short beep.
-3. **8-second** preparation time, during which the runner gets into the starting position.
-4. **"Set" sound.**
-5. Random delay of **2.5–4 s**, so the start cannot be anticipated.
-6. **Start signal.** Timing starts at the same moment.
-7. The MPU6050 detects the start of movement when the total acceleration deviates from its rest level by more than a threshold (initially 3.0 m/s², to be calibrated on the real device).
-8. The reaction time is shown in milliseconds on the OLED.
+1. A long press (~2 s) turns the device on or off. When idle, it turns off after 5 minutes.
+2. A double press starts the sequence: 10 s to settle → **"On your marks"** → 5 s → **"Set"**.
+3. At the end of a 1 s rise time the device records the rest position.
+4. Random delay of **1.0–2.5 s**; movement during it is a false start.
+5. **Start signal** (300 ms), timing starts.
+6. Reaction = first deviation from the rest position above the threshold (initially 0.25 g). Under 100 ms is a false start.
+7. The reaction time is shown in milliseconds on the OLED.
 
-A buzzer was chosen instead of a vibration motor so the same device can also act as a starter for group starts in training.
+A buzzer was chosen instead of a vibration motor so the same device can also act as a starter for group starts.
 
-## Hardware overview
+## System architecture
 
-| Part | Function |
+```
+LiPo 300 mAh ──► XIAO ESP32-C6 (charger + regulator) ──► 3.3 V
+                      │  I2C (400 kHz)
+                      ├──► MPU6050  ±8 g, 1 kHz   (movement detection)
+                      ├──► OLED SSD1306           (commands, result)
+                      ├──◄ push button + 100 kΩ pull-up (wake from sleep)
+                      ├──► active buzzer          (start commands)
+                      └──◄ voltage divider 2 × 100 kΩ (battery voltage)
+```
+
+| Part | Function | Change from the original design |
+|---|---|---|
+| Seeed Studio XIAO ESP32-C6 | microcontroller, LiPo charger, USB-C for charging and programming | **Replaced** the ESP32-C3 Super Mini + TP4056 module: the TP4056's charging current could not be reduced by hand to suit a 300 mAh battery. The XIAO's own charger is about 120 mA (0.4 C). |
+| GY-521 (MPU6050-compatible) | accelerometer/gyroscope | unchanged; mounted upside down because of a footprint error |
+| 0.96" OLED SSD1306 | display | unchanged |
+| LiPo LP752030, 300 mAh, with protection | battery | unchanged; connector **replaced** by direct soldering (impact resistance, height) |
+| active piezo buzzer Bestar BPT-14X | start signal | unchanged |
+| 6 × 6 mm push button | on/off, measurement, wake | unchanged |
+| 3 × 100 kΩ | voltage divider and pull-up | **changed** from 1206 SMD to through-hole (easier to solder on a milled board) |
+| 1N5817 diode | – | **removed**: not needed with the XIAO |
+
+More: [Schematic](docs/en/02-schematic.md) · [Components](docs/en/04-components.md)
+
+## PCB
+
+- Single-sided FR-4, 47 × 60 mm, milled on the university's PCB mill. All traces on the bottom copper, grounding by copper pour.
+- Rules set by the mill: traces at least 0.5 mm, clearance 0.4 mm, power traces 1.0 mm.
+- Antenna keepout for the future multi-device version.
+
+| Design | Rev | Status |
+|---|---|---|
+| v1 (ESP32-C3 + TP4056) | A | milled 10/2026, fit test |
+| v1 | B | designed, superseded by v2 |
+| **v2 (XIAO ESP32-C6)** | **A** | **milled and assembled 11/2026, in the prototype, all parts work** |
+| v2 | B | planned: sensor footprint for upside-down mounting, pull-down on the buzzer pin |
+
+More: [PCB](docs/en/03-pcb.md)
+
+## Enclosure and assembly
+
+| | |
 |---|---|
-| ESP32-C3 Super Mini | microcontroller |
-| GY-521 (MPU6050) | accelerometer/gyroscope, I2C |
-| 0.96" OLED (SSD1306) | display, I2C |
-| TP4056 MNK-401 (USB-C, protection) | battery charging and protection |
-| LiPo LP752030, 300 mAh | battery |
-| active piezo buzzer Bestar BPT-14X | start signal |
-| 6 × 6 mm push button | on/off, start measurement, wake from sleep |
-| 1N5817 Schottky diode | keeps USB 5 V out of the battery |
-| 2 × 100 kΩ voltage divider | battery voltage measurement |
+| Outer dimensions | 52.5 × 85 × 17.8 mm |
+| Manufacturing | FDM 3D printing (PLA/PETG) |
+| Fastening | lid 5 × M2 × 8 ISO 7380 → M2 × 4 × 3 heat-set inserts; OLED with M2 nylon screws, sensor with M3 screws |
+| Belt clip | metal spring clip, M2 × 5 into an insert in the lid |
+| Layout | PCB at the USB-C end, battery compartment at the other end behind a partition wall; display and button facing out, lid against the body |
 
-Everything sits on a self-designed **single-sided PCB (47 × 60 mm)** milled on the university's PCB mill. Grounding is done with a copper pour, and the board has no jumper wires.
+More: [Enclosure](docs/en/05-enclosure.md)
+
+## Development arc: challenges and solutions
+
+| When | Challenge | Solution |
+|---|---|---|
+| 9/2026 | Does the concept work before buying parts? | The whole measurement sequence was simulated in Wokwi; timings were tuned in simulation. |
+| 10/2026 | Ready-made 4-layer open-source board vs. own board | Own single-sided board with ready-made modules: manufacturable on the university mill and sized to the enclosure. |
+| 10/2026 | Battery under the board made the device about 22 mm thick | Battery next to the board, longer enclosure. |
+| 10/2026 | In the schematic, the battery negative would have bypassed the protection circuit | Separate BAT− net before milling. |
+| 10–11/2026 | Enclosure fastening: through-bolts with nuts | Changed to heat-set inserts: repeated opening, cleaner display side. |
+| 11/2026 | TP4056 charging current too high, resistor replacement failed | Switched to the XIAO ESP32-C6; board redesigned and re-routed. |
+| 11/2026 | Sensor did not answer on the I2C bus | Fault isolation by elimination → mirrored footprint pin order → module mounted upside down, solder bridge removed. All parts work. |
+| 11/2026 | Sensor is a clone (WHO_AM_I 0x72) that libraries reject | Registers read directly without a library. |
+| 11/2026 | Battery is 7.5 mm, not the estimated 6 mm | The 7.9 mm compartment is enough; the planned 2 mm foam pad was dropped, at most a thin foam tape fits. |
+| 30 Nov 2026 | In the prototype the OLED is misaligned and the plunger binds | Window position corrected (enclosure v7), plunger flange thinned with a designed clearance (plunger v5). |
+
+More: [Design and history](docs/en/01-design-and-history.md) · [Lessons learned](docs/en/06-lessons-learned.md)
+
+## Current status and next steps
+
+**Working:** the PCB and all parts, power management and battery monitoring, enclosure assembly and screw fastening.
+
+**Open:**
+1. The OLED is not yet aligned with its window → corrected enclosure v7 to be printed and checked.
+2. The button plunger binds under pressure → plunger v5 to be printed and tested.
+3. Calibrating the movement threshold in real sprint starts. [FILL IN: calibrated threshold and measured reaction times]
+4. Next board revision (v2 B) and a multi-device version over Bluetooth.
+
+More: [Future development](docs/en/07-future-development.md) · [Firmware](firmware/README.md)
 
 ## Documentation
 
 | Section | Contents |
 |---|---|
-| [1. Design background and history](docs/en/01-design-and-history.md) | timeline, requirements, rejected options, key decisions |
-| [2. Schematic](docs/en/02-schematic.md) | parts, pins, power path and battery protection |
-| [3. PCB](docs/en/03-pcb.md) | design rules, custom TP4056 footprint, routing, copper pour, revisions A and B |
-| [4. Components](docs/en/04-components.md) | bill of materials, purchases and checks |
-| [5. Enclosure](docs/en/05-enclosure.md) | CAD assembly, fastening, button, belt clip, dimensions |
-| [6. Lessons learned](docs/en/06-lessons-learned.md) | observations and mistakes during design |
-| [7. Future development](docs/en/07-future-development.md) | multi-device version, prototype vs. production |
-| [Firmware](firmware/README.md) | operation, state machine, pins |
+| [1. Design and history](docs/en/01-design-and-history.md) | timeline, requirements, rejected options, key decisions |
+| [2. Schematic](docs/en/02-schematic.md) | parts, pins, power path, charging and battery measurement |
+| [3. PCB](docs/en/03-pcb.md) | design rules, routing, revisions, sensor footprint fix, bring-up tests |
+| [4. Components](docs/en/04-components.md) | bill of materials, fasteners, checks of the physical parts |
+| [5. Enclosure](docs/en/05-enclosure.md) | design, fastening, button, belt clip, known issues |
+| [6. Lessons learned](docs/en/06-lessons-learned.md) | observations and mistakes during design and bring-up |
+| [7. Future development](docs/en/07-future-development.md) | next revision, multi-device version, prototype vs. production |
+| [Firmware](firmware/README.md) | measurement sequence, power management, pins, test sketches |
 
 ## Repository layout
 
 ```
 docs/en, docs/fi   documentation in English and Finnish
-hardware/kicad     KiCad project (schematic, PCB, custom footprint library)
+hardware/kicad     KiCad project
 hardware/bom       bills of materials
-hardware/cad       enclosure and assembly 3D models
-firmware/          ESP32-C3 firmware (Arduino)
-images/            development photos and screenshots
+hardware/cad       enclosure 3D models
+firmware/          ESP32 firmware (Arduino)
+images/            development images
 ```
 
 ## Tools
 
-KiCad (schematic and PCB), Wokwi (simulation before buying parts), Arduino framework (firmware), university PCB mill, SolidWorks (enclosure and assembly), 3D printing.
+KiCad, Wokwi, Arduino IDE (Espressif ESP32 core), university PCB mill, SolidWorks, FDM 3D printing.
 
 ## Author
 
 Noa Korhonen, mechatronics student, University of Oulu.
 
-An AI assistant was used in this project for information search, learning electrical design concepts and reviewing plans, and to speed up tasks such as drafting firmware, auxiliary 3D models and this documentation. The project's ideas, design decisions, PCB design and fabrication, and CAD work are the author's own.
+An AI assistant was used in this project for information search, learning electrical design concepts and reviewing plans, and to speed up tasks such as drafting firmware, auxiliary 3D models and this documentation. The project's ideas, design decisions, PCB design and fabrication, enclosure design, assembly and testing are the author's own.
