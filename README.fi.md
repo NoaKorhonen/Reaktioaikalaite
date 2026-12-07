@@ -8,7 +8,10 @@ Projekti on suunniteltu ja rakennettu kokonaan itse syksyn 2026 aikana: kytkent�
 
 Laite on tehty omaan harjoitteluun eikä ole kilpailukäyttöön hyväksytty ajanottolaite. Lantiolta mitattu liike alkaa myöhemmin kuin lähtötelineiden voima-anturien havaitsema liike, joten tulokset kuvaavat omaa kehitystä, eivät virallista reaktioaikaa.
 
-[TÄYDENNÄ: valokuva kootusta prototyypistä]
+| | |
+|---|---|
+| ![Koottu piirilevy: XIAO ESP32-C6, MPU6050, OLED, summeri, nappi ja akku](images/07_syksy_2026/67_koottu_piirilevy_ja_akku.jpg) | ![Jyrsitty piirilevy ja 3D-tulostettu kotelo](images/07_syksy_2026/68_jyrsitty_levy_ja_tulostettu_kotelo.jpg) |
+| *Koottu piirilevy ja akku* | *Jyrsitty levy kuparipuolelta sekä tulostettu kotelo ja kansi* |
 
 ## Projektin kohokohdat
 

@@ -8,7 +8,10 @@ The project was designed and built entirely by the author during autumn 2026: sc
 
 The device is built for personal training. It is not a certified competition timing system. Movement measured at the hip starts later than the force a sensor in the starting blocks would detect, so the results track progress, not official reaction time.
 
-[FILL IN: photo of the assembled prototype]
+| | |
+|---|---|
+| ![Assembled PCB: XIAO ESP32-C6, MPU6050, OLED, buzzer, button and battery](images/07_syksy_2026/67_koottu_piirilevy_ja_akku.jpg) | ![Milled PCB and 3D-printed enclosure](images/07_syksy_2026/68_jyrsitty_levy_ja_tulostettu_kotelo.jpg) |
+| *Assembled PCB and battery* | *Milled board (copper side), printed enclosure and lid* |
 
 ## Project highlights
 
