@@ -58,8 +58,6 @@ Coordinates are measured from the grid origin at the top-left corner of the boar
 
 | | |
 |---|---|
-| ![Parts imported to the board](../../images/05_piirilevy/45_sijoittelu_v1_paallekkaisyydet.png) | ![Real module outlines as user lines](../../images/05_piirilevy/44_moduulien_todelliset_koot.png) |
-| *Parts imported to the board* | *Real module outlines as user lines* |
 | ![Buzzer moved onto the board](../../images/05_piirilevy/49_sijoittelu_v4_summeri_levylla.png) | ![Placement before routing](../../images/05_piirilevy/50_sijoittelu_v5_J6_ylhaalla.png) |
 | *Buzzer moved onto the board (v1)* | *Placement before routing (v1)* |
 

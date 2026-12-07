@@ -58,8 +58,6 @@ Koordinaatit mitataan levyn vasempaan yläkulmaan asetetusta ruudukon origosta. 
 
 | | |
 |---|---|
-| ![Osat tuotu levylle](../../images/05_piirilevy/45_sijoittelu_v1_paallekkaisyydet.png) | ![Moduulien todelliset ääriviivat apuviivoina](../../images/05_piirilevy/44_moduulien_todelliset_koot.png) |
-| *Osat tuotu levylle* | *Moduulien todelliset ääriviivat apuviivoina* |
 | ![Summeri siirretty levylle](../../images/05_piirilevy/49_sijoittelu_v4_summeri_levylla.png) | ![Sijoittelu ennen johdotusta](../../images/05_piirilevy/50_sijoittelu_v5_J6_ylhaalla.png) |
 | *Summeri siirretty levylle (v1)* | *Sijoittelu ennen johdotusta (v1)* |
 
