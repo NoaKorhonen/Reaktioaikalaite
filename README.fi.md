@@ -2,65 +2,125 @@
 
 *[English version](README.md)*
 
-Vyötärölle kiinnitettävä laite, joka mittaa pikajuoksijan reaktioajan lähtömerkistä liikkeelle lähtöön. Laite antaa summerilla lähtömerkin satunnaisen viiveen jälkeen ja tunnistaa kiihtyvyysanturilla, milloin juoksija lähtee liikkeelle. Reaktioaika näytetään pienellä OLED-näytöllä.
+Vyötärölle kiinnitettävä laite, joka mittaa pikajuoksijan reaktioajan lähtömerkistä liikkeelle lähtöön. Laite antaa lähtökomennot ja lähtömerkin summerilla satunnaisen viiveen jälkeen, tunnistaa liikkeellelähdön kiihtyvyysanturilla ja näyttää reaktioajan OLED-näytöllä.
 
-Laite on tehty omaan harjoitteluun eikä ole kilpailukäyttöön hyväksytty ajanottolaite. Tulokset kuvaavat kehitystä, eivät virallista reaktioaikaa: lantiolta mitattu liike alkaa myöhemmin kuin lähtötelineiden voima-anturien havaitsema liike.
+Projekti on suunniteltu ja rakennettu kokonaan itse syksyn 2026 aikana: kytkentäkaavio ja piirilevy KiCadissa, levyn jyrsintä ja juottaminen, kotelo SolidWorksissa ja 3D-tulostettuna sekä sulautettu ohjelmisto Arduino-ympäristössä. Projekti on nyt **loppuvaiheessa**: ensimmäinen kokonainen prototyyppi koottiin 30.11.2026, ja viimeiset mekaaniset korjaukset on mallinnettu.
 
-![Reaktioaikalaite: kotelon 3D-malli](images/06_kotelo/58_kotelo_kansi_edesta.png)
+Laite on tehty omaan harjoitteluun eikä ole kilpailukäyttöön hyväksytty ajanottolaite. Lantiolta mitattu liike alkaa myöhemmin kuin lähtötelineiden voima-anturien havaitsema liike, joten tulokset kuvaavat omaa kehitystä, eivät virallista reaktioaikaa.
 
-*Kotelon varhainen konseptimalli ([katso selaimessa](hardware/cad/reaktioaikalaite_kokoonpano.stl)). Lopullinen kotelo on mallinnettu alusta alkaen SolidWorksissa, ks. [Kotelo](docs/fi/05-kotelo.md).*
+[TÄYDENNÄ: valokuva kootusta prototyypistä]
 
-> **Tila (7.12.2026): ensimmäinen toimiva prototyyppi koottu**
->
-> Ensimmäinen kokonainen prototyyppi koottiin **30.11.2026**: itse suunniteltu ja itse jyrsitty piirilevy kaikkine moduuleineen, akku sekä 3D-tulostettu kotelo.
->
-> - **Elektroniikka:** kaikki osat toimivat jyrsityllä levyllä (XIAO ESP32-C6, MPU6050, OLED, nappi, summeri, akun jännitteen mittaus). Testauksessa löytynyt MPU:n jalanjälkivirhe korjattiin asentamalla moduuli ylösalaisin ([Piirilevy](docs/fi/03-piirilevy.md#mpun-jalanjälkivirhe-ja-korjaus)).
-> - **Ohjelmisto:** virranhallinta (päälle/pois, syvä lepotila, akun varaus, alijännitesammutus) toimii laitteessa. Reaktiomittauksen ohjelma on valmis ja testataan laitteessa; liikekynnys kalibroidaan oikeissa lähdöissä.
-> - **Kotelo:** piirilevy ja kansi asettuvat paikoilleen suunnitellusti, ja kaikki ruuvit kiinnittyvät lämpöinsertteihin oikein.
->
-> **Prototyypin tunnetut ongelmat:**
-> 1. **OLED-näyttö ei ole vielä kohdallaan ikkunassaan.** Näyttö on siirtynyt kotelon ikkunaan nähden. Ikkunan paikka on korjattu kotelon seuraavaan versioon (v7).
-> 2. **Napin painin jää puristukseen painettaessa.** Syy on painimen laippa, joka on paksumpi kuin kytkimen ja ohjaustornin välinen tila. Ohuempi laippa ja mitoitettu välys on mallinnettu (painike v5).
->
-> Molemmat korjaukset varmistetaan seuraavalla tulosteella. Ks. [Kotelo: tunnetut ongelmat](docs/fi/05-kotelo.md#prototyypin-tunnetut-ongelmat).
+## Projektin kohokohdat
+
+| Osa-alue | Mitä tehtiin |
+|---|---|
+| **Elektroniikka** | Oma yksipuolinen 47 × 60 mm:n piirilevy, jyrsitty ja juotettu itse. Ei hyppylankoja: risteykset vältetty pinnien vaihdolla ja komponenttien käytöllä siltoina. |
+| **Mekaniikka** | Oma kotelo SolidWorksissa (52,5 × 85 × 17,8 mm), lämpöinsertit, metallinen jousiklipsi, koko kokoonpanon törmäys- ja välystarkistus ennen tulostusta. |
+| **Sulautettu ohjelmisto** | Virranhallinta syvällä lepotilalla, akun valvonta, mittaussarja varaslähtövalvonnalla, IMU:n rekisterit luettu suoraan ilman kirjastoa. |
+| **Testaus ja vianetsintä** | Vaiheittainen käyttöönotto testiohjelmilla (T01–T04). Peilikuvana ollut anturin jalanjälki löydettiin poissulkemalla ja korjattiin ilman uutta levyä. |
 
 ## Toimintaperiaate
 
-1. Pitkä painallus (~2 s) kytkee laitteen päälle tai pois. Käyttämättömänä laite sammuu itsestään 5 minuutin kuluttua.
-2. Tuplapainallus aloittaa mittaussarjan.
-3. **10 sekuntia** aikaa asettua lähtöasentoon, sitten **"Paikoillenne"**-merkki.
-4. 5 sekunnin kuluttua **"Valmiit"**-merkki. Seuraavan sekunnin aikana juoksija nousee valmiit-asentoon, ja sen lopussa laite tallentaa lepoasennon.
-5. Satunnainen viive **1,0–2,5 s**, jotta lähtöä ei voi ennakoida. Liike viiveen aikana on varaslähtö.
-6. **Lähtömerkki** (300 ms:n piippaus). Ajanotto alkaa samalla hetkellä.
-7. MPU6050 tunnistaa liikkeellelähdön ensimmäisenä poikkeamana lepoasennosta, joka ylittää kynnyksen (aluksi 0,25 g, kalibroidaan oikeissa lähdöissä). Alle 100 ms:n reaktio näytetään varaslähtönä.
-8. Reaktioaika näytetään millisekunteina OLED-näytöllä.
+1. Pitkä painallus (~2 s) kytkee laitteen päälle tai pois. Käyttämättömänä laite sammuu 5 minuutin kuluttua.
+2. Tuplapainallus aloittaa mittaussarjan: 10 s asettumisaika → **"Paikoillenne"** → 5 s → **"Valmiit"**.
+3. Sekunnin nostoajan lopussa laite tallentaa lepoasennon.
+4. Satunnainen viive **1,0–2,5 s**, jonka aikana liike on varaslähtö.
+5. **Lähtömerkki** (300 ms), ajanotto alkaa.
+6. Reaktio = ensimmäinen poikkeama lepoasennosta yli kynnyksen (aluksi 0,25 g). Alle 100 ms on varaslähtö.
+7. Reaktioaika näytetään millisekunteina OLED-näytöllä.
 
-Summeri valittiin värinämoottorin sijaan, koska samaa laitetta voi käyttää myös ryhmälähtöjen lähettäjänä harjoituksissa.
+Summeri valittiin värinämoottorin sijaan, jotta samaa laitetta voi käyttää myös ryhmälähtöjen lähettäjänä.
 
-## Laitteisto lyhyesti
+## Järjestelmän arkkitehtuuri
 
-| Osa | Tehtävä |
+```
+LiPo 300 mAh ──► XIAO ESP32-C6 (laturi + regulaattori) ──► 3,3 V
+                      │  I2C (400 kHz)
+                      ├──► MPU6050  ±8 g, 1 kHz   (liikkeen tunnistus)
+                      ├──► OLED SSD1306           (komennot, tulos)  
+                      ├──◄ painonappi + 100 kΩ ylösveto (herätys lepotilasta)
+                      ├──► aktiivinen summeri     (lähtökomennot)
+                      └──◄ jännitteenjakaja 2 × 100 kΩ (akun jännite)
+```
+
+| Osa | Tehtävä | Muutos alkuperäiseen |
+|---|---|---|
+| Seeed Studio XIAO ESP32-C6 | mikrokontrolleri, LiPo-laturi, USB-C lataukseen ja ohjelmointiin | **Vaihdettu** ESP32-C3 Super Ministä + TP4056-moduulista: TP4056:n latausvirtaa ei saatu käsin pienennettyä 300 mAh:n akulle sopivaksi. XIAO:n oma laturi on valmiiksi noin 120 mA (0,4 C). |
+| GY-521 (MPU6050-yhteensopiva) | kiihtyvyys- ja gyroanturi | ennallaan; asennettu ylösalaisin jalanjälkivirheen vuoksi |
+| 0,96" OLED SSD1306 | näyttö | ennallaan |
+| LiPo LP752030, 300 mAh, suojapiirillä | akku | ennallaan; liitin **korvattu** suoralla juotoksella (iskunkestävyys, korkeus) |
+| aktiivinen piezosummeri Bestar BPT-14X | lähtömerkki | ennallaan |
+| painonappi 6 × 6 mm | päälle/pois, mittaus, herätys | ennallaan |
+| 3 × 100 kΩ | jännitteenjakaja ja ylösveto | **vaihdettu** 1206-pintaliitoksista läpiladottaviin (helpompi juottaa jyrsittyyn levyyn) |
+| 1N5817-diodi | – | **poistettu**: tarpeeton XIAO:n kanssa |
+
+Lisää: [Kytkentäkaavio](docs/fi/02-kytkentakaavio.md) · [Komponentit](docs/fi/04-komponentit.md)
+
+## Piirilevy
+
+- Yksipuolinen FR-4, 47 × 60 mm, jyrsitty koulun piirilevyjyrsimellä. Kaikki johtimet alapuolen kuparissa, maadoitus kuparitäytöllä.
+- Säännöt jyrsimen mukaan: johdin vähintään 0,5 mm, eristysväli 0,4 mm, virtajohtimet 1,0 mm.
+- Antennin alla kieltoalue tulevaa monilaiteversiota varten.
+
+| Suunnitelma | Versio | Tila |
+|---|---|---|
+| v1 (ESP32-C3 + TP4056) | A | jyrsitty 10/2026, sovitustesti |
+| v1 | B | suunniteltu, korvattiin v2:lla |
+| **v2 (XIAO ESP32-C6)** | **A** | **jyrsitty ja koottu 11/2026, prototyypissä, kaikki osat toimivat** |
+| v2 | B | suunnitteilla: anturin jalanjälki ylösalaista asennusta varten, alasveto summerin pinniin |
+
+Lisää: [Piirilevy](docs/fi/03-piirilevy.md)
+
+## Kotelo ja kokoonpano
+
+| | |
 |---|---|
-| Seeed Studio XIAO ESP32-C6 | mikrokontrolleri, sisäänrakennettu LiPo-laturi, USB-C lataukseen ja ohjelmointiin |
-| GY-521 (MPU6050-yhteensopiva) | kiihtyvyys- ja gyroanturi, I2C |
-| 0,96" OLED (SSD1306) | näyttö, I2C |
-| LiPo LP752030, 300 mAh, suojapiirillä | akku, johdot juotettu suoraan levyyn |
-| aktiivinen piezosummeri Bestar BPT-14X | lähtömerkki |
-| painonappi 6 × 6 mm | päälle/pois ja mittauksen käynnistys, herätys lepotilasta |
-| 2 × 100 kΩ jännitteenjakaja | akun jännitteen mittaus |
-| 100 kΩ ylösvetovastus | napin tulo |
+| Ulkomitat | 52,5 × 85 × 17,8 mm |
+| Valmistus | FDM-3D-tulostus (PLA/PETG) |
+| Kiinnitys | kansi 5 × M2 × 8 ISO 7380 → M2 × 4 × 3 -lämpöinsertit; OLED M2-nailonruuveilla, anturi M3-ruuveilla |
+| Vyöklipsi | metallinen jousiklipsi, M2 × 5 kanteen insertillä |
+| Rakenne | piirilevy USB-C-päässä, akkutila toisessa päässä väliseinän takana; näyttö ja nappi ulospäin, kansi kehoa vasten |
 
-Kaikki osat on koottu itse suunnitellulle **yksipuoliselle piirilevylle (47 × 60 mm)**, joka on jyrsitty koulun piirilevyjyrsimellä. Maadoitus on toteutettu kuparitäytöllä, eikä levyllä ole hyppylankoja. Kotelo (52,5 × 85 × 17,8 mm) on itse suunniteltu SolidWorksissa ja 3D-tulostettu. Siinä on lämpöinsertit ja metallinen jousiklipsi vyötärökiinnitystä varten.
+Lisää: [Kotelo](docs/fi/05-kotelo.md)
+
+## Kehityskaari: haasteet ja ratkaisut
+
+| Ajankohta | Haaste | Ratkaisu |
+|---|---|---|
+| 9/2026 | Toimiiko konsepti ennen osien ostamista? | Koko mittaussarja simuloitiin Wokwissa; ajastukset säädettiin simulaatiossa. |
+| 10/2026 | Valmis 4-kerroksinen avoimen lähdekoodin levy vs. oma levy | Oma yksipuolinen levy valmiilla moduuleilla: valmistettavissa koulun jyrsimellä ja mitoitettavissa koteloon. |
+| 10/2026 | Akku levyn alla teki laitteesta noin 22 mm paksun | Akku levyn viereen, kotelo pidemmäksi. |
+| 10/2026 | Kaaviossa akun miinus olisi ohittanut suojapiirin | Oma BAT−-verkko ennen jyrsintää. |
+| 10–11/2026 | Kotelon kiinnitys: läpipulttaus muttereilla | Vaihdettiin lämpöinsertteihin: toistuvat avaukset, siistimpi näyttöpuoli. |
+| 11/2026 | TP4056:n latausvirta liian suuri, vastuksen vaihto ei onnistunut | Vaihto XIAO ESP32-C6:een, levy suunniteltiin ja johdotettiin uudelleen. |
+| 11/2026 | Anturi ei vastannut I2C-väylällä | Vianetsintä poissulkemalla → jalanjäljen pinnijärjestys peilikuva → moduuli ylösalaisin, tinasilta poistettu. Kaikki osat toimivat. |
+| 11/2026 | Anturi on klooni (WHO_AM_I 0x72), kirjastot hylkäävät sen | Rekisterit luetaan suoraan ilman kirjastoa. |
+| 11/2026 | Akku 7,5 mm eikä arvioitu 6 mm | Akkutila 7,9 mm riittää; suunniteltu 2 mm:n vaahtomuovi jätettiin pois, väliin mahtuu enintään ohut vaahtoteippi. |
+| 30.11.2026 | Prototyypissä OLED ei kohdallaan ja painin jää puristukseen | Ikkunan paikka korjattu (kotelo v7), painimen laippa ohennettu ja välys mitoitettu (painike v5). |
+
+Lisää: [Suunnittelu ja historia](docs/fi/01-suunnittelu-ja-historia.md) · [Opitut asiat](docs/fi/06-opitut-asiat.md)
+
+## Nykytila ja seuraavat askeleet
+
+**Toimii:** piirilevy ja kaikki osat, virranhallinta ja akun valvonta, kotelon kokoonpano ja ruuvikiinnitykset.
+
+**Avoinna:**
+1. OLED ei ole vielä kohdallaan ikkunassaan → korjattu kotelo v7 tulostetaan ja tarkistetaan.
+2. Napin painin jää puristukseen painettaessa → painike v5 tulostetaan ja testataan.
+3. Liikekynnyksen kalibrointi oikeissa pikajuoksun lähdöissä. [TÄYDENNÄ: kalibroitu kynnys ja mitatut reaktioajat]
+4. Seuraava piirilevyversio (v2 B) ja monilaiteversio Bluetoothilla.
+
+Lisää: [Jatkokehitys](docs/fi/07-jatkokehitys.md) · [Ohjelmisto](firmware/README.md)
 
 ## Dokumentaatio
 
 | Osio | Sisältö |
 |---|---|
-| [1. Suunnittelun lähtökohdat ja historia](docs/fi/01-suunnittelu-ja-historia.md) | aikajana, vaatimukset, hylätyt vaihtoehdot, keskeiset päätökset |
+| [1. Suunnittelu ja historia](docs/fi/01-suunnittelu-ja-historia.md) | aikajana, vaatimukset, hylätyt vaihtoehdot, keskeiset päätökset |
 | [2. Kytkentäkaavio](docs/fi/02-kytkentakaavio.md) | osat, pinnit, virransyöttö, lataus ja akun mittaus |
-| [3. Piirilevy](docs/fi/03-piirilevy.md) | suunnittelusäännöt, johdotus, kuparitäyttö, versiot, MPU:n jalanjäljen korjaus, käyttöönottotestit |
+| [3. Piirilevy](docs/fi/03-piirilevy.md) | suunnittelusäännöt, johdotus, versiot, anturin jalanjäljen korjaus, käyttöönottotestit |
 | [4. Komponentit](docs/fi/04-komponentit.md) | osaluettelo, kiinnikkeet, oikeiden osien tarkistukset |
-| [5. Kotelo](docs/fi/05-kotelo.md) | oma SolidWorks-suunnittelu, kiinnitykset, nappi, vyöklipsi, mitat, tunnetut ongelmat |
+| [5. Kotelo](docs/fi/05-kotelo.md) | suunnittelu, kiinnitykset, nappi, vyöklipsi, tunnetut ongelmat |
 | [6. Opitut asiat](docs/fi/06-opitut-asiat.md) | havainnot ja virheet suunnittelun ja käyttöönoton aikana |
 | [7. Jatkokehitys](docs/fi/07-jatkokehitys.md) | seuraava versio, monilaiteversio, prototyyppi vs. tuotantoversio |
 | [Ohjelmisto](firmware/README.md) | mittaussarja, virranhallinta, pinnit, testiohjelmat |
@@ -69,16 +129,16 @@ Kaikki osat on koottu itse suunnitellulle **yksipuoliselle piirilevylle (47 × 6
 
 ```
 docs/fi, docs/en   dokumentaatio suomeksi ja englanniksi
-hardware/kicad     KiCad-projekti (kytkentäkaavio, piirilevy, oma jalanjälkikirjasto)
+hardware/kicad     KiCad-projekti
 hardware/bom       osaluettelot
-hardware/cad       kotelon ja kokoonpanon 3D-mallit
+hardware/cad       kotelon 3D-mallit
 firmware/          ESP32:n ohjelma (Arduino)
 images/            kehityskuvat
 ```
 
 ## Työkalut
 
-KiCad (kytkentäkaavio ja piirilevy), Wokwi (simulointi ennen osien hankkimista), Arduino IDE ja Espressifin ESP32-ydin (ohjelmisto), koulun piirilevyjyrsin, SolidWorks (kotelo ja kokoonpano), FDM-3D-tulostus.
+KiCad, Wokwi, Arduino IDE (Espressifin ESP32-ydin), koulun piirilevyjyrsin, SolidWorks, FDM-3D-tulostus.
 
 ## Tekijä
 
