@@ -4,6 +4,10 @@
 
 The board is a 47 × 60 mm single-sided PCB (FR-4, about 1.5 mm thick) milled on the university's PCB mill. All components are through-hole, and all traces are on the bottom copper (B.Cu). The components sit on the top side, facing the display side of the enclosure, and the copper faces the lid.
 
+![Assembled v2 board: XIAO ESP32-C6, upside-down MPU6050, OLED, buzzer, button, flat-lying resistors and directly soldered battery](../../images/07_prototyyppi/61_koottu_piirilevy_ja_akku.jpg)
+
+*Assembled v2 board. The MPU6050 is mounted upside down and the battery wires are soldered directly to the board.*
+
 ## Design rules
 
 The rules are based on the mill's capabilities and the professor's limit (traces at least 0.5 mm).

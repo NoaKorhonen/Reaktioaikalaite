@@ -10,5 +10,6 @@ Kuvat numeroidaan aikajärjestyksessä / Images are numbered chronologically.
 | `04_jalanjaljet` | jalanjälkien määritys (35–37) | footprint assignment (35–37) |
 | `05_piirilevy` | asettelu ja sen iteraatiot (38–57) | placement and its iterations (38–57) |
 | `06_kotelo` | kotelon konseptimalli ja piirilevyn 3D-kokoonpano (58–60) | enclosure concept model and PCB 3D assembly (58–60) |
+| `07_prototyyppi` | koottu prototyyppi (61–62) | assembled prototype (61–62) |
 
 Kuvat lisätään kansioihin yllä olevan rakenteen mukaan. / Images go into the folders listed above.
