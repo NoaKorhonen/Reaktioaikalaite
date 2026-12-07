@@ -74,6 +74,11 @@ Lisää: [Kytkentäkaavio](docs/fi/02-kytkentakaavio.md) · [Komponentit](docs/f
 | **v2 (XIAO ESP32-C6)** | **A** | **jyrsitty ja koottu 11/2026, prototyypissä, kaikki osat toimivat** |
 | v2 | B | suunnitteilla: anturin jalanjälki ylösalaista asennusta varten, alasveto summerin pinniin |
 
+<p align="center">
+  <img src="images/07_syksy_2026/61_piirilevy_v2_xiao_esp32c6.png" width="420" alt="Piirilevyn v2 asettelu KiCadissa: XIAO ESP32-C6:n piikkirimat oikeassa alakulmassa, MPU6050:n ja OLEDin liittimet, nappi ja summeri vasemmalla, kiinnitysreiät reunoilla; ensimmäiset I2C-johtimet reititetty">
+  <br><em>Piirilevy v2 KiCadissa marraskuussa 2026. Kun TP4056-laturi osoittautui sopimattomaksi 300 mAh:n akulle, levy suunniteltiin uudelleen XIAO ESP32-C6:n ympärille ja reititettiin yhdelle kuparikerrokselle jyrsimen sääntöjen mukaan.</em>
+</p>
+
 Lisää: [Piirilevy](docs/fi/03-piirilevy.md)
 
 ## Kotelo ja kokoonpano
@@ -85,6 +90,20 @@ Lisää: [Piirilevy](docs/fi/03-piirilevy.md)
 | Kiinnitys | kansi 5 × M2 × 8 ISO 7380 → M2 × 4 × 3 -lämpöinsertit; OLED M2-nailonruuveilla, anturi M3-ruuveilla |
 | Vyöklipsi | metallinen jousiklipsi, M2 × 5 kanteen insertillä |
 | Rakenne | piirilevy USB-C-päässä, akkutila toisessa päässä väliseinän takana; näyttö ja nappi ulospäin, kansi kehoa vasten |
+
+Kotelon kehitys syksyn aikana:
+
+| | |
+|---|---|
+| ![Suljettu kotelo, lokakuun versio: OLED-ikkuna, napin aukko ja summerin ääniaukot etupinnassa, läpipulttien kuusiomutterit kulmissa](images/07_syksy_2026/62_kotelo_lokakuu_lapipultit.png) | ![Kotelo ylhäältä v1-levy paikallaan; mitoitetut luonnospiirteet reunoilla](images/07_syksy_2026/63_kotelo_mitoitus_piirilevy_v1.png) |
+| *Lokakuu: ensimmäinen kokonainen kotelo, kansi kiinni läpipulteilla ja muttereilla.* | *Levyn sovitus koteloon, akkutila vasemmalla.* |
+| ![Pino sivulta: piirilevy, moduulit, summeri ja näyttö kotelon puoliskojen välissä, vieressä ruuvi ja välike](images/07_syksy_2026/64_kotelo_pinon_korkeus_sivulta.png) | ![Kotelon runko sisältä: messinkiset lämpöinsertit ruuvitorneissa ja OLED-ikkunan aukko](images/07_syksy_2026/65_kotelo_lampoinsertit.png) |
+| *Pinon korkeuden tarkistus sivulta: moduulien korkeudet ja ruuvien pituudet tarkistettu 17,8 mm:n kotelopaksuutta vasten.* | *Marraskuu: läpipultit vaihdettu lämpöinsertteihin, jotta kannen voi avata toistuvasti ja näyttöpuoli pysyy siistinä.* |
+
+<p align="center">
+  <img src="images/07_syksy_2026/66_kotelo_tulostuksen_valmistelu.png" width="560" alt="Viipalointiohjelman tulostusalusta: kotelon runko, kansi, napin painin ja pienet välikkeet aseteltuna FDM-tulostukseen">
+  <br><em>Kotelon runko, kansi, napin painin sekä näytön ja anturin välikkeet aseteltuna FDM-tulostukseen.</em>
+</p>
 
 Lisää: [Kotelo](docs/fi/05-kotelo.md)
 
