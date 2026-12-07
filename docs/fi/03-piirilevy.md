@@ -56,10 +56,12 @@ Koordinaatit mitataan levyn vasempaan yläkulmaan asetetusta ruudukon origosta. 
 4. v1:n johdotuksen aikana osia siirrettiin ja käännettiin risteysten minimoimiseksi. Esimerkiksi summeria käännettiin 180°.
 5. v2:ssa XIAO korvasi ESP32-C3:n ja TP4056-moduulin, 1206-pintaliitosvastukset vaihdettiin levyä vasten makaaviin läpiladottaviin vastuksiin ja pinnijärjestys optimoitiin uudelleen.
 
+![Lopullinen v2-levy KiCadissa johdotettuna: XIAO ESP32-C6, MPU6050, OLED, summeri, nappi, vastukset ja akun padit, maadoitus kuparitäytöllä](../../images/05_piirilevy/58_lopullinen_johdotus_v2.png)
+
+*Lopullinen v2-levy KiCadissa: kaikki johtimet yhdellä kuparikerroksella ja vapaa kupari GND-täyttönä.*
+
 | | |
 |---|---|
-| ![Osat tuotu levylle](../../images/05_piirilevy/45_sijoittelu_v1_paallekkaisyydet.png) | ![Moduulien todelliset ääriviivat apuviivoina](../../images/05_piirilevy/44_moduulien_todelliset_koot.png) |
-| *Osat tuotu levylle* | *Moduulien todelliset ääriviivat apuviivoina* |
 | ![Summeri siirretty levylle](../../images/05_piirilevy/49_sijoittelu_v4_summeri_levylla.png) | ![Sijoittelu ennen johdotusta](../../images/05_piirilevy/50_sijoittelu_v5_J6_ylhaalla.png) |
 | *Summeri siirretty levylle (v1)* | *Sijoittelu ennen johdotusta (v1)* |
 

@@ -56,10 +56,12 @@ Coordinates are measured from the grid origin at the top-left corner of the boar
 4. During v1 routing, parts were moved and rotated to minimise crossings. For example, the buzzer was rotated 180°.
 5. In v2 the XIAO replaced the ESP32-C3 and the TP4056 module, the 1206 SMD resistors were replaced by through-hole resistors lying flat on the board, and the pin order was re-optimised.
 
+![Final routed v2 board in KiCad: XIAO ESP32-C6, MPU6050, OLED, buzzer, button, resistors and battery pads, grounding by copper pour](../../images/05_piirilevy/58_lopullinen_johdotus_v2.png)
+
+*Final v2 board in KiCad: all traces on one copper layer, free copper as GND pour.*
+
 | | |
 |---|---|
-| ![Parts imported to the board](../../images/05_piirilevy/45_sijoittelu_v1_paallekkaisyydet.png) | ![Real module outlines as user lines](../../images/05_piirilevy/44_moduulien_todelliset_koot.png) |
-| *Parts imported to the board* | *Real module outlines as user lines* |
 | ![Buzzer moved onto the board](../../images/05_piirilevy/49_sijoittelu_v4_summeri_levylla.png) | ![Placement before routing](../../images/05_piirilevy/50_sijoittelu_v5_J6_ylhaalla.png) |
 | *Buzzer moved onto the board (v1)* | *Placement before routing (v1)* |
 
