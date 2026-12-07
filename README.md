@@ -69,6 +69,11 @@ More: [Schematic](docs/en/02-schematic.md) · [Components](docs/en/04-components
 | **v2 (XIAO ESP32-C6)** | **A** | **milled and assembled 11/2026, in the prototype, all parts work** |
 | v2 | B | planned: sensor footprint for upside-down mounting, pull-down on the buzzer pin |
 
+<p align="center">
+  <img src="images/07_syksy_2026/61_piirilevy_v2_xiao_esp32c6.png" width="420" alt="KiCad layout of PCB v2: XIAO ESP32-C6 headers at the bottom right, MPU6050 and OLED headers, push button and buzzer on the left, mounting holes around the edge; the first I2C traces are routed">
+  <br><em>PCB v2 in KiCad, November 2026. After the TP4056 charger proved unsuitable for a 300 mAh battery, the board was redesigned around the XIAO ESP32-C6 and re-routed on a single copper layer within the mill's rules.</em>
+</p>
+
 More: [PCB](docs/en/03-pcb.md)
 
 ## Enclosure and assembly
@@ -80,6 +85,20 @@ More: [PCB](docs/en/03-pcb.md)
 | Fastening | lid 5 × M2 × 8 ISO 7380 → M2 × 4 × 3 heat-set inserts; OLED with M2 nylon screws, sensor with M3 screws |
 | Belt clip | metal spring clip, M2 × 5 into an insert in the lid |
 | Layout | PCB at the USB-C end, battery compartment at the other end behind a partition wall; display and button facing out, lid against the body |
+
+How the enclosure evolved over the autumn:
+
+| | |
+|---|---|
+| ![Closed enclosure, October iteration: OLED window, button hole and buzzer sound holes on the face, hex nuts of the through-bolts at the corners](images/07_syksy_2026/62_kotelo_lokakuu_lapipultit.png) | ![Top view of the enclosure with the v1 board fitted; dimensioned sketch features at the edges](images/07_syksy_2026/63_kotelo_mitoitus_piirilevy_v1.png) |
+| *October: first full enclosure, lid fastened with through-bolts and nuts.* | *Fit check of the board inside the body, with the battery compartment on the left.* |
+| ![Side view of the stack: PCB, modules, buzzer and display between the enclosure halves, with a screw and standoff shown beside it](images/07_syksy_2026/64_kotelo_pinon_korkeus_sivulta.png) | ![Inside of the enclosure body with brass heat-set inserts in the screw bosses and the OLED window opening](images/07_syksy_2026/65_kotelo_lampoinsertit.png) |
+| *Stack-height check from the side: module heights and screw lengths checked against the 17.8 mm enclosure thickness.* | *November: through-bolts replaced by heat-set inserts so the lid can be opened repeatedly and the display side stays clean.* |
+
+<p align="center">
+  <img src="images/07_syksy_2026/66_kotelo_tulostuksen_valmistelu.png" width="560" alt="Slicer view of the print plate: enclosure body, lid, button plunger and small spacer parts laid out for FDM printing">
+  <br><em>Enclosure body, lid, button plunger and the spacers for the display and sensor laid out for FDM printing.</em>
+</p>
 
 More: [Enclosure](docs/en/05-enclosure.md)
 
