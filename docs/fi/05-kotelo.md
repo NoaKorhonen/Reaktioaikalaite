@@ -6,7 +6,7 @@ Kotelo on tekijän itse suunnittelema **SolidWorksissa** (opiskelijalisenssi) ja
 
 > **Tila 7.12.2026:** ensimmäinen prototyyppi tulostettiin ja koottiin 30.11.2026. Piirilevy ja kansi asettuvat paikoilleen, ja kaikki kannen ruuvit kiinnittyvät lämpöinsertteihin oikein. Kaksi asiaa on vielä avoinna: OLED ei ole kohdallaan ikkunassaan, ja napin painin jää puristukseen painettaessa. Korjaukset on mallinnettu (kotelo v7, kansi v5, painike v5) ja varmistetaan seuraavalla tulosteella. Ks. [Tunnetut ongelmat](#prototyypin-tunnetut-ongelmat).
 
-![Jyrsitty piirilevy kuparipuolelta, tulostettu kotelo ja kansi](../../images/07_prototyyppi/62_jyrsitty_levy_ja_tulostettu_kotelo.jpg)
+![Jyrsitty piirilevy kuparipuolelta, tulostettu kotelo ja kansi](../../images/07_syksy_2026/68_jyrsitty_levy_ja_tulostettu_kotelo.jpg)
 
 *Tulostettu kotelo ja kansi sekä jyrsitty levy kuparipuolelta. Kotelossa näkyvät OLED-ikkuna, piirilevy- ja kulmatornit, väliseinä, summerin ääniaukot ja USB-C-aukko, kannessa klipsin kiinnityskohta.*
 

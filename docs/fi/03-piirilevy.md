@@ -4,7 +4,7 @@
 
 Levy on 47 × 60 mm:n yksipuolinen piirilevy (FR-4, noin 1,5 mm paksu), joka on jyrsitty koulun piirilevyjyrsimellä. Kaikki komponentit ovat läpiladottavia, ja kaikki johtimet ovat alapuolen kuparissa (B.Cu). Komponentit ovat levyn yläpuolella kotelon näyttöpuolta kohti, ja kupari on kantta kohti.
 
-![Koottu v2-levy: XIAO ESP32-C6, ylösalaisin asennettu MPU6050, OLED, summeri, nappi, makaavat vastukset ja suoraan juotettu akku](../../images/07_prototyyppi/61_koottu_piirilevy_ja_akku.jpg)
+![Koottu v2-levy: XIAO ESP32-C6, ylösalaisin asennettu MPU6050, OLED, summeri, nappi, makaavat vastukset ja suoraan juotettu akku](../../images/07_syksy_2026/67_koottu_piirilevy_ja_akku.jpg)
 
 *Koottu v2-levy. MPU6050 on asennettu ylösalaisin, ja akun johdot on juotettu suoraan levyyn.*
 

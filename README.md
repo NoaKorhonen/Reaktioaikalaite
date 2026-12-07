@@ -10,7 +10,7 @@ The device is built for personal training. It is not a certified competition tim
 
 | | |
 |---|---|
-| ![Assembled PCB: XIAO ESP32-C6, MPU6050, OLED, buzzer, button and battery](images/07_prototyyppi/61_koottu_piirilevy_ja_akku.jpg) | ![Milled PCB and 3D-printed enclosure](images/07_prototyyppi/62_jyrsitty_levy_ja_tulostettu_kotelo.jpg) |
+| ![Assembled PCB: XIAO ESP32-C6, MPU6050, OLED, buzzer, button and battery](images/07_syksy_2026/67_koottu_piirilevy_ja_akku.jpg) | ![Milled PCB and 3D-printed enclosure](images/07_syksy_2026/68_jyrsitty_levy_ja_tulostettu_kotelo.jpg) |
 | *Assembled PCB and battery* | *Milled board (copper side), printed enclosure and lid* |
 
 ## Project highlights
