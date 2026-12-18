@@ -10,8 +10,8 @@ The device is built for personal training. It is not a certified competition tim
 
 | | |
 |---|---|
-| ![Finished device in its enclosure, OLED on](images/07_syksy_2026/69_valmis_kotelo_edesta.jpg) | ![Finished enclosure from the side, metal belt clip](images/07_syksy_2026/70_valmis_kotelo_sivulta_klipsi.jpg) |
-| *Assembled device: OLED window, button and buzzer sound holes* | *Side profile and metal belt clip* |
+| ![Finished device from the front: OLED shows the ready screen (Valmis)](images/07_syksy_2026/71_valmis_laite_edesta_oled.jpg) | ![Finished device from behind: lid screws, metal belt clip and the USB-C charging port on the end](images/07_syksy_2026/72_valmis_laite_takaa_vyoklipsi.jpg) |
+| *Finished device, ready for a measurement: OLED window, button and buzzer sound holes on the face.* | *Back: lid fastened with screws into heat-set inserts, metal belt clip, USB-C for charging and programming.* |
 | ![Assembled PCB: XIAO ESP32-C6, MPU6050, OLED, buzzer, button and battery](images/07_syksy_2026/67_koottu_piirilevy_ja_akku.jpg) | ![Milled PCB and 3D-printed enclosure](images/07_syksy_2026/68_jyrsitty_levy_ja_tulostettu_kotelo.jpg) |
 | *Assembled PCB and battery* | *Milled board (copper side), printed enclosure and lid* |
 

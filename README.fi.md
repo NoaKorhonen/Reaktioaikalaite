@@ -10,8 +10,8 @@ Laite on tehty omaan harjoitteluun eikä ole kilpailukäyttöön hyväksytty aja
 
 | | |
 |---|---|
-| ![Valmis laite kotelossaan, OLED päällä](images/07_syksy_2026/69_valmis_kotelo_edesta.jpg) | ![Valmis kotelo sivulta, metallinen vyöklipsi](images/07_syksy_2026/70_valmis_kotelo_sivulta_klipsi.jpg) |
-| *Koottu laite: OLED-ikkuna, nappi ja summerin ääniaukot* | *Sivuprofiili ja metallinen vyöklipsi* |
+| ![Valmis laite edestä: OLEDilla Valmis-näkymä](images/07_syksy_2026/71_valmis_laite_edesta_oled.jpg) | ![Valmis laite takaa: kannen ruuvit, metallinen vyöklipsi ja päädyn USB-C-latausliitäntä](images/07_syksy_2026/72_valmis_laite_takaa_vyoklipsi.jpg) |
+| *Valmis laite mittausvalmiina: OLED-ikkuna, nappi ja summerin ääniaukot etupinnassa.* | *Takapuoli: kansi kiinni ruuveilla lämpöinsertteihin, metallinen vyöklipsi, USB-C lataukseen ja ohjelmointiin.* |
 | ![Koottu piirilevy: XIAO ESP32-C6, MPU6050, OLED, summeri, nappi ja akku](images/07_syksy_2026/67_koottu_piirilevy_ja_akku.jpg) | ![Jyrsitty piirilevy ja 3D-tulostettu kotelo](images/07_syksy_2026/68_jyrsitty_levy_ja_tulostettu_kotelo.jpg) |
 | *Koottu piirilevy ja akku* | *Jyrsitty levy kuparipuolelta sekä tulostettu kotelo ja kansi* |
 
