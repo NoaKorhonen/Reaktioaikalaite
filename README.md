@@ -75,7 +75,7 @@ More: [Schematic](docs/en/02-schematic.md) · [Components](docs/en/04-components
 | v2 | B | planned: sensor footprint for upside-down mounting, pull-down on the buzzer pin |
 
 <p align="center">
-  <img src="images/07_syksy_2026/61_piirilevy_v2_xiao_esp32c6.png" width="420" alt="KiCad layout of PCB v2: XIAO ESP32-C6 headers at the bottom right, MPU6050 and OLED headers, push button and buzzer on the left, mounting holes around the edge; the first I2C traces are routed">
+  <img src="images/05_piirilevy/58_lopullinen_johdotus_v2.png" width="420" alt="Final routed v2 board in KiCad: XIAO ESP32-C6, MPU6050, OLED, buzzer, button, resistors and battery pads; all traces on one copper layer with the free copper as GND pour">
   <br><em>PCB v2 in KiCad, November 2026. After the TP4056 charger proved unsuitable for a 300 mAh battery, the board was redesigned around the XIAO ESP32-C6 and re-routed on a single copper layer within the mill's rules.</em>
 </p>
 
